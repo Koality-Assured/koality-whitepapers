@@ -1,0 +1,138 @@
+{
+  "checks": [
+    {
+      "control": "ad.password_min_length",
+      "expected": {
+        "minimum": 14
+      },
+      "observed": 16,
+      "severity": "medium",
+      "source": "controls.password_min_length",
+      "status": "pass"
+    },
+    {
+      "control": "ad.password_history_count",
+      "expected": {
+        "minimum": 24
+      },
+      "observed": 24,
+      "severity": "medium",
+      "source": "controls.password_history_count",
+      "status": "pass"
+    },
+    {
+      "control": "ad.account_lockout_threshold",
+      "expected": {
+        "maximum": 10,
+        "minimum": 1
+      },
+      "observed": 5,
+      "severity": "medium",
+      "source": "group_policy.account_lockout.account_lockout_threshold",
+      "status": "pass"
+    },
+    {
+      "control": "ad.account_lockout_duration_minutes",
+      "expected": {
+        "minimum": 15
+      },
+      "observed": 30,
+      "severity": "medium",
+      "source": "group_policy.account_lockout.account_lockout_duration_minutes",
+      "status": "pass"
+    },
+    {
+      "control": "ad.recycle_bin_enabled",
+      "expected": true,
+      "observed": true,
+      "severity": "medium",
+      "source": "domain.recycle_bin_enabled",
+      "status": "pass"
+    },
+    {
+      "control": "ad.protected_users_group_present",
+      "expected": true,
+      "observed": true,
+      "severity": "medium",
+      "source": "domain.protected_users_group_present",
+      "status": "pass"
+    },
+    {
+      "control": "ad.sysvol_dfrs_enabled",
+      "expected": true,
+      "observed": true,
+      "severity": "medium",
+      "source": "group_policy.sysvol_dfrs_enabled",
+      "status": "pass"
+    },
+    {
+      "control": "ad.windows_laps_enabled",
+      "expected": true,
+      "observed": true,
+      "severity": "medium",
+      "source": "group_policy.windows_laps_enabled",
+      "status": "pass"
+    },
+    {
+      "control": "ad.ldap_signing",
+      "expected": "required or enabled",
+      "observed": "required",
+      "severity": "high",
+      "source": "group_policy.ldap_signing",
+      "status": "pass"
+    },
+    {
+      "control": "ad.ldap_channel_binding",
+      "expected": "required or enabled",
+      "observed": "enforced",
+      "severity": "high",
+      "source": "group_policy.ldap_channel_binding",
+      "status": "pass"
+    },
+    {
+      "control": "ad.smb_signing",
+      "expected": "required or enabled",
+      "observed": "required",
+      "severity": "high",
+      "source": "group_policy.smb_signing",
+      "status": "pass"
+    },
+    {
+      "control": "ad.ntlm_restriction",
+      "expected": "required or enabled",
+      "observed": "enabled",
+      "severity": "high",
+      "source": "group_policy.ntlm_restriction",
+      "status": "pass"
+    }
+  ],
+  "evaluator": "ad-gpo-snapshot",
+  "ok": true,
+  "safety": {
+    "credential_handling": false,
+    "exploitation": false,
+    "mutations_performed": false,
+    "network_access": false,
+    "read_only": true
+  },
+  "schema_version": "1.0",
+  "scope": {
+    "authorization": {
+      "credentials_handled": false,
+      "declared": true,
+      "note": "Authorized offline synthetic verification lab for corp.example.com",
+      "verified": false
+    },
+    "baseline_profile": "org-ad-domain-controller-v1",
+    "dry_run": true,
+    "input_mode": "json_fixture",
+    "target": "corp.example.com"
+  },
+  "status": "compliant",
+  "summary": {
+    "controls_evaluated": 12,
+    "failed": 0,
+    "passed": 12,
+    "unknown": 0
+  }
+}

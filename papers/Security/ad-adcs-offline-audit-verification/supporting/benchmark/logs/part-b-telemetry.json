@@ -1,0 +1,146 @@
+[
+    {
+        "ScenarioId":  "B1a-ADCS-RealAclFidelity",
+        "Auditor":  "Test-ADCSCertificateTemplates",
+        "FindingCount":  0,
+        "ControlIds":  [
+
+                       ],
+        "Targets":  [
+
+                    ],
+        "Notes":  "Real ActiveDirectoryAccessRule throws StrictMode missing SecurityIdentifier inside try/catch -\u003e 0 findings (FN)"
+    },
+    {
+        "ScenarioId":  "B1b-ADCS-SingleTemplateStrictMode",
+        "Auditor":  "Test-ADCSCertificateTemplates",
+        "FindingCount":  0,
+        "ControlIds":  [
+
+                       ],
+        "Targets":  [
+
+                    ],
+        "Notes":  "Threw=True (The property \u0027Count\u0027 cannot be found on this object. Verify that the property exists.)"
+    },
+    {
+        "ScenarioId":  "B2-B10-ADCS-Published",
+        "Auditor":  "Test-ADCSCertificateTemplates",
+        "FindingCount":  6,
+        "ControlIds":  [
+                           "PKI-ESC-001",
+                           "PKI-ESC-002",
+                           "PKI-ESC-002",
+                           "PKI-ESC-003",
+                           "PKI-ESC-004",
+                           "PKI-ESC-004"
+                       ],
+        "Targets":  [
+                        "ESC1-ClientSanFlagOnly",
+                        "ESC2-AnyPurpose",
+                        "ESC2-EmptyEku",
+                        "ESC3-CertAgent",
+                        "ESC4-DomainUsers",
+                        "ESC4-AuthUsers"
+                    ],
+        "Notes":  ""
+    },
+    {
+        "ScenarioId":  "B9b-ADCS-UnpublishedIncluded",
+        "Auditor":  "Test-ADCSCertificateTemplates",
+        "FindingCount":  1,
+        "ControlIds":  [
+                           "PKI-ESC-004"
+                       ],
+        "Targets":  [
+                        "ESC4-Unpublished"
+                    ],
+        "Notes":  ""
+    },
+    {
+        "ScenarioId":  "B11a-B14-Delegation-DomainSweep",
+        "Auditor":  "Test-ADKerberosDelegation",
+        "FindingCount":  2,
+        "ControlIds":  [
+                           "AD-DELEG-002",
+                           "AD-DELEG-003"
+                       ],
+        "Targets":  [
+                        "svc-web-s4u",
+                        "adm-unprotected"
+                    ],
+        "Notes":  "Computer LDAP filter silently dropped by PowerShell comma precedence over -f operator"
+    },
+    {
+        "ScenarioId":  "B11b-B13b-Delegation-ByIdentity",
+        "Auditor":  "Test-ADKerberosDelegation",
+        "FindingCount":  2,
+        "ControlIds":  [
+                           "AD-DELEG-001",
+                           "AD-DELEG-004"
+                       ],
+        "Targets":  [
+                        "SRV-APP01$",
+                        "SRV-RBCD01$"
+                    ],
+        "Notes":  ""
+    },
+    {
+        "ScenarioId":  "B15a-AdminSDHolder-RealAclFidelity",
+        "Auditor":  "Test-ADAdminSDHolderDrift",
+        "FindingCount":  0,
+        "ControlIds":  [
+
+                       ],
+        "Targets":  [
+
+                    ],
+        "Notes":  "Real ActiveDirectoryAccessRule lacks .SecurityIdentifier -\u003e DACL audit skips with warning -\u003e 0 findings (FN)"
+    },
+    {
+        "ScenarioId":  "B15b-B16-AdminSDHolder-Shimmed",
+        "Auditor":  "Test-ADAdminSDHolderDrift",
+        "FindingCount":  2,
+        "ControlIds":  [
+                           "AD-SDPROP-001",
+                           "AD-SDPROP-002"
+                       ],
+        "Targets":  [
+                        "AdminSDHolder",
+                        "jdoe-orphan"
+                    ],
+        "Notes":  ""
+    },
+    {
+        "ScenarioId":  "B17-B20-DCSync",
+        "Auditor":  "Test-DCSyncReplicationRights",
+        "FindingCount":  5,
+        "ControlIds":  [
+                           "DS-Replication-Get-Changes-All(Critical)",
+                           "DS-Replication-Get-Changes-All(Critical)",
+                           "DS-Replication-Get-Changes-In-Filtered-Set(Medium)",
+                           "DS-Replication-Get-Changes-In-Filtered-Set(Medium)",
+                           "DS-Replication-Get-Changes(High)"
+                       ],
+        "Targets":  [
+                        "S-1-5-21-1111111111-2222222222-3333333333-1399",
+                        "S-1-5-21-1111111111-2222222222-3333333333-1301",
+                        "S-1-5-21-1111111111-2222222222-3333333333-1301",
+                        "S-1-5-21-1111111111-2222222222-3333333333-1302",
+                        "S-1-5-21-1111111111-2222222222-3333333333-1303"
+                    ],
+        "Notes":  ""
+    },
+    {
+        "ScenarioId":  "B19b-DCSync-IncludeDefaults",
+        "Auditor":  "Test-DCSyncReplicationRights",
+        "FindingCount":  1,
+        "ControlIds":  [
+                           "DS-Replication-Get-Changes-All(Low)"
+                       ],
+        "Targets":  [
+                        "S-1-5-21-1111111111-2222222222-3333333333-516"
+                    ],
+        "Notes":  ""
+    }
+]

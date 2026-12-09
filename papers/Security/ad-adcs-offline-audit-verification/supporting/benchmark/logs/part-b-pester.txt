@@ -1,0 +1,23 @@
+
+
+
+
+
+Describing AD & ADCS Escalation Auditors Verification Suite (corp.example.com)
+   Context Part B1: Test-ADCSCertificateTemplates.ps1 (Runtime Fidelity & StrictMode Bugs)
+    [+] B1a: Real .NET ActiveDirectoryAccessRule ACL fidelity on ESC1-Fidelity 918ms
+    [+] B1b: Single CA and single template under Set-StrictMode -Version Latest 106ms
+   Context Part B2: Test-ADCSCertificateTemplates.ps1 (ESC1-ESC9 Edge Cases)
+    [+] B2-B10: Evaluates PublishedOnly=True across ESC1-ESC9 & benign controls 199ms
+    [+] B9b: Evaluates PublishedOnly=False and catches ESC4-Unpublished 51ms
+   Context Part B3: Test-ADKerberosDelegation.ps1 (Unconstrained, Constrained S4U2Self, RBCD, NOT_DELEGATED)
+    [+] B11a-B14: Domain sweep evaluates user and computer delegation postures 122ms
+    [+] B11b-B13b: -Identity mode exercises computer unconstrained (TP), DC exclusion (TN), and RBCD CommonSecurityDescriptor (TP) 52ms
+   Context Part B4: Test-ADAdminSDHolderDrift.ps1 (AdminSDHolder DACL & Orphaned adminCount=1)
+    [+] B15a: Real .NET ActiveDirectoryAccessRule on AdminSDHolder DACL 77ms
+    [+] B15b-B16: AdminSDHolder anomalous ACE + orphaned adminCount=1 while sparing direct & nested protected users 78ms
+   Context Part B5: Test-DCSyncReplicationRights.ps1 (DCSync, Incomplete, Defaults, Deny ACE FP)
+    [+] B17-B20: Detects full DCSync, partial Get-Changes, Filtered-Set, excludes default DC/SYSTEM/DA, and checks Deny-ACE handling 110ms
+    [+] B19b: ExcludeDefaultPrincipals=False surfaces default principals as Low risk 34ms
+Tests completed in 1.75s
+Passed: 10 Failed: 0 Skipped: 0 Pending: 0 Inconclusive: 0

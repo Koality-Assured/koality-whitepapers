@@ -114,7 +114,7 @@ The Python runner uses a prewarmed tokenizer cache and rejects cache-miss downlo
 
 ---
 
-## 5. STRIDE Threat Modeling for Autonomous Coding Agents
+## 6. STRIDE Threat Modeling for Autonomous Coding Agents
 
 **Paper:** [`papers/AI-Engineering/stride-autonomous-coding-agents/PAPER.md`](papers/AI-Engineering/stride-autonomous-coding-agents/PAPER.md)
 
@@ -135,3 +135,27 @@ The Python runner uses a prewarmed tokenizer cache and rejects cache-miss downlo
 | Loopback SSRF and truncation | §6.3 | Claim ledger CLM-14–CLM-15 | Measured synthetic probes |
 | Public redaction and structural gates | §6.4 | Claim ledger CLM-16–CLM-17 | Measured validation controls |
 | Unmeasured boundaries | §8; companion post §6 | Claim ledger CLM-20–CLM-21 | Explicitly unresolved and excluded from quantitative conclusions |
+
+---
+
+## 7. Deterministic Offline Verification of Active Directory and AD CS Escalation Auditors
+
+**Paper:** [`papers/Security/ad-adcs-offline-audit-verification/PAPER.md`](papers/Security/ad-adcs-offline-audit-verification/PAPER.md)  
+**Part A CSR Results (Baseline / Patched):** [`part-a-csr-results.json`](papers/Security/ad-adcs-offline-audit-verification/supporting/benchmark/logs/part-a-csr-results.json) / [`part-a-csr-results-patched.json`](papers/Security/ad-adcs-offline-audit-verification/supporting/benchmark/logs/part-a-csr-results-patched.json)  
+**Part B Telemetry (Baseline / Patched):** [`part-b-telemetry.json`](papers/Security/ad-adcs-offline-audit-verification/supporting/benchmark/logs/part-b-telemetry.json) / [`part-b-patched-telemetry.json`](papers/Security/ad-adcs-offline-audit-verification/supporting/benchmark/logs/part-b-patched-telemetry.json)  
+**Part C Summary (Baseline / Patched):** [`part-c-summary.json`](papers/Security/ad-adcs-offline-audit-verification/supporting/benchmark/logs/part-c-summary.json) / [`part-c-patched-summary.json`](papers/Security/ad-adcs-offline-audit-verification/supporting/benchmark/logs/part-c-patched-summary.json)
+
+| Headline Metric / Claim | Paper Value | Source File | Source Field | Source Value | Status |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| Part A synthetic + repo CSR corpus | 15 fixtures | `part-a-csr-results.json` | array length | 15 | Verified |
+| Part A `synth_upn_san_spoof.req` baseline Strict | `True` (0 warnings) | `part-a-csr-results.json` | `[14].StrictPolicy.IsValid` | `true` | Verified |
+| Part A `synth_upn_san_spoof.req` PR #1 Strict | `False` | `part-a-csr-results-patched.json` | `[14].StrictPolicy.IsValid` | `false` | Verified |
+| Part B baseline / patched Pester blocks | 10/10 (`1.75 s`) / 10/10 (`1.72 s`) | `part-b-pester.xml` / `part-b-patched-pester.xml` | `total`, `failures`, `time` | `10`, `0`, `1.7522` / `1.7192` | Verified |
+| Part B `B1a` real ACL finding count (baseline vs. PR #4 `52d51f83`) | 0 vs. 1 (`PKI-ESC-001`) | `part-b-telemetry.json` / `part-b-patched-telemetry.json` | `[0].FindingCount` | `0` / `1` | Verified |
+| Part B `B2-B10` published ADCS findings (baseline vs. PR #4 `52d51f83`) | 6 (incl. `0x00010000` FP) vs. 10 (0 FP) | `part-b-telemetry.json` / `part-b-patched-telemetry.json` | `[2].FindingCount` | `6` / `10` | Verified |
+| Part B `B11a-B14` delegation sweep (baseline vs. PR #4 `52d51f83`) | 2 vs. 4 | `part-b-telemetry.json` / `part-b-patched-telemetry.json` | `[4].FindingCount` | `2` / `4` | Verified |
+| Part B `B15a` AdminSDHolder real ACL (baseline vs. PR #4 `52d51f83`) | 0 vs. 1 (`AD-SDPROP-001`) | `part-b-telemetry.json` / `part-b-patched-telemetry.json` | `[6].FindingCount` | `0` / `1` | Verified |
+| Part B `B17-B20` DCSync findings (baseline vs. PR #4 `52d51f83`) | 5 (incl. Deny FP & swapped GUIDs) vs. 4 (0 FP) | `part-b-telemetry.json` / `part-b-patched-telemetry.json` | `[8].FindingCount` | `5` / `4` | Verified |
+| Part C baseline snapshots (`compliant`/`failing`/`partial`/`secret`) | `12/0/0`, `4/8/0`, `4/0/8`, exit `2` | `part-c-summary.json` | `[0..3].(ExitCode,Passed,Failed,Unknown)` | `0/12/0/0`, `1/4/8/0`, `1/4/0/8`, `2` | Verified |
+| Part C patched `password_policy` + unit tests | exit `0` (`12/0/0`), `10/10` (`0.008s`) | `part-c-patched-summary.json` | `fixtures[1].ExitCode`, `unittest.exit_code` | `0`, `0` | Verified |
+

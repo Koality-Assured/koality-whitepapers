@@ -1,0 +1,21 @@
+python.exe : test_csr_fixture_cryptography (tests.test_pki_framework.TestPkiFramework.test_csr_fixture_cryptography)
+At line:13 char:10
++ $pyOut = & python -m unittest tests/test_pki_framework.py -v 2>&1
++          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (test_csr_fixtur...e_cryptography):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Validates fixture CSRs using the Python cryptography library. ... ok
+test_powershell_file_syntax (tests.test_pki_framework.TestPkiFramework.test_powershell_file_syntax)
+Parses all .ps1 and .psm1 files using PowerShell parser to verify zero syntax errors. ... ok
+test_repository_structure (tests.test_pki_framework.TestPkiFramework.test_repository_structure)
+Verifies that all required architecture directories and files exist. ... ok
+test_sanitization_zero_leak (tests.test_pki_framework.TestPkiFramework.test_sanitization_zero_leak)
+Ensures zero occurrences of proprietary corporate references or real corporate OIDs. ... ok
+test_zero_private_keys (tests.test_pki_framework.TestPkiFramework.test_zero_private_keys)
+Ensures zero private keys (.pfx, .p12, .key, PEM private keys) exist in repository. ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 6.763s
+
+OK

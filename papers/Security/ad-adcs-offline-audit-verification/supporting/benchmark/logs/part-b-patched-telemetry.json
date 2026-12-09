@@ -1,0 +1,156 @@
+[
+    {
+        "ScenarioId":  "B1a-ADCS-RealAclFidelity",
+        "Auditor":  "Test-ADCSCertificateTemplates",
+        "FindingCount":  1,
+        "ControlIds":  [
+                           "PKI-ESC-001"
+                       ],
+        "Targets":  [
+                        "ESC1-Fidelity"
+                    ],
+        "Notes":  "Patched: Real ActiveDirectoryAccessRule resolves IdentityReference and flags PKI-ESC-001 (0x00000001 + ...dc55)"
+    },
+    {
+        "ScenarioId":  "B1b-ADCS-SingleTemplateStrictMode",
+        "Auditor":  "Test-ADCSCertificateTemplates",
+        "FindingCount":  1,
+        "ControlIds":  [
+                           "PKI-ESC-001"
+                       ],
+        "Targets":  [
+                        "ESC1-Solo"
+                    ],
+        "Notes":  "Patched: Threw=False, evaluated single template cleanly (0x00000001)"
+    },
+    {
+        "ScenarioId":  "B2-B10-ADCS-Published",
+        "Auditor":  "Test-ADCSCertificateTemplates",
+        "FindingCount":  10,
+        "ControlIds":  [
+                           "PKI-ESC-001",
+                           "PKI-ESC-001",
+                           "PKI-ESC-009",
+                           "PKI-ESC-001",
+                           "PKI-ESC-002",
+                           "PKI-ESC-002",
+                           "PKI-ESC-003",
+                           "PKI-ESC-004",
+                           "PKI-ESC-004",
+                           "PKI-ESC-004"
+                       ],
+        "Targets":  [
+                        "ESC1-Classic",
+                        "ESC1-AutoEnroll",
+                        "ESC9-NoSecurityExt",
+                        "ESC1-AppPolicyOnly",
+                        "ESC2-AnyPurpose",
+                        "ESC2-EmptyEku",
+                        "ESC3-CertAgent",
+                        "ESC4-DomainUsers",
+                        "ESC4-AccountOps",
+                        "ESC4-AuthUsers"
+                    ],
+        "Notes":  ""
+    },
+    {
+        "ScenarioId":  "B9b-ADCS-UnpublishedIncluded",
+        "Auditor":  "Test-ADCSCertificateTemplates",
+        "FindingCount":  1,
+        "ControlIds":  [
+                           "PKI-ESC-004"
+                       ],
+        "Targets":  [
+                        "ESC4-Unpublished"
+                    ],
+        "Notes":  ""
+    },
+    {
+        "ScenarioId":  "B11a-B14-Delegation-DomainSweep",
+        "Auditor":  "Test-ADKerberosDelegation",
+        "FindingCount":  4,
+        "ControlIds":  [
+                           "AD-DELEG-002",
+                           "AD-DELEG-003",
+                           "AD-DELEG-001",
+                           "AD-DELEG-004"
+                       ],
+        "Targets":  [
+                        "svc-web-s4u",
+                        "adm-unprotected",
+                        "SRV-APP01$",
+                        "SRV-RBCD01$"
+                    ],
+        "Notes":  "Patched: Both user and computer LDAP filters execute; catches SRV-APP01$ and SRV-RBCD01$ while sparing DC01$"
+    },
+    {
+        "ScenarioId":  "B11b-B13b-Delegation-ByIdentity",
+        "Auditor":  "Test-ADKerberosDelegation",
+        "FindingCount":  2,
+        "ControlIds":  [
+                           "AD-DELEG-001",
+                           "AD-DELEG-004"
+                       ],
+        "Targets":  [
+                        "SRV-APP01$",
+                        "SRV-RBCD01$"
+                    ],
+        "Notes":  ""
+    },
+    {
+        "ScenarioId":  "B15a-AdminSDHolder-RealAclFidelity",
+        "Auditor":  "Test-ADAdminSDHolderDrift",
+        "FindingCount":  1,
+        "ControlIds":  [
+                           "AD-SDPROP-001"
+                       ],
+        "Targets":  [
+                        "AdminSDHolder"
+                    ],
+        "Notes":  "Patched: Real ActiveDirectoryAccessRule resolves IdentityReference and flags AD-SDPROP-001"
+    },
+    {
+        "ScenarioId":  "B15b-B16-AdminSDHolder-RealAclFidelity",
+        "Auditor":  "Test-ADAdminSDHolderDrift",
+        "FindingCount":  2,
+        "ControlIds":  [
+                           "AD-SDPROP-001",
+                           "AD-SDPROP-002"
+                       ],
+        "Targets":  [
+                        "AdminSDHolder",
+                        "jdoe-orphan"
+                    ],
+        "Notes":  ""
+    },
+    {
+        "ScenarioId":  "B17-B20-DCSync",
+        "Auditor":  "Test-DCSyncReplicationRights",
+        "FindingCount":  4,
+        "ControlIds":  [
+                           "DS-Replication-Get-Changes-All(Critical)",
+                           "DS-Replication-Get-Changes(High)",
+                           "DS-Replication-Get-Changes(High)",
+                           "DS-Replication-Get-Changes-In-Filtered-Set(Medium)"
+                       ],
+        "Targets":  [
+                        "S-1-5-21-1111111111-2222222222-3333333333-1301",
+                        "S-1-5-21-1111111111-2222222222-3333333333-1301",
+                        "S-1-5-21-1111111111-2222222222-3333333333-1302",
+                        "S-1-5-21-1111111111-2222222222-3333333333-1303"
+                    ],
+        "Notes":  ""
+    },
+    {
+        "ScenarioId":  "B19b-DCSync-IncludeDefaults",
+        "Auditor":  "Test-DCSyncReplicationRights",
+        "FindingCount":  1,
+        "ControlIds":  [
+                           "DS-Replication-Get-Changes-All(Low)"
+                       ],
+        "Targets":  [
+                        "S-1-5-21-1111111111-2222222222-3333333333-516"
+                    ],
+        "Notes":  ""
+    }
+]

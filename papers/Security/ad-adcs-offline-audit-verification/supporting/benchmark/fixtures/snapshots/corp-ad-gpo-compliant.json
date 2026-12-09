@@ -1,0 +1,27 @@
+{
+  "metadata": {
+    "domain": "corp.example.com",
+    "collected_at_utc": "2026-12-09T15:30:00Z",
+    "collector": "synthetic-verification-fixture"
+  },
+  "controls": {
+    "password_min_length": 16,
+    "password_history_count": 24
+  },
+  "domain": {
+    "recycle_bin_enabled": true,
+    "protected_users_group_present": true
+  },
+  "group_policy": {
+    "account_lockout": {
+      "account_lockout_threshold": 5,
+      "account_lockout_duration_minutes": 30
+    },
+    "sysvol_dfrs_enabled": true,
+    "windows_laps_enabled": true,
+    "ldap_signing": "required",
+    "ldap_channel_binding": "enforced",
+    "smb_signing": "required",
+    "ntlm_restriction": "enabled"
+  }
+}

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<test-results xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="nunit_schema_2.5.xsd" name="Pester" total="10" errors="0" failures="0" not-run="0" inconclusive="0" ignored="0" skipped="0" invalid="0" date="2026-12-09" time="11:20:28">
+  <environment platform="Microsoft Windows 11" nunit-version="2.5.8.0" os-version="10.0.26300" clr-version="4.0.30319.42000" />
+  <culture-info current-culture="en-US" current-uiculture="en-US" />
+  <test-suite type="Powershell" name="Pester" executed="True" result="Success" success="True" time="1.7192" asserts="0">
+    <results>
+      <test-suite type="TestFixture" name="AD &amp; ADCS Escalation Auditors Verification Suite (corp.example.com)" executed="True" result="Success" success="True" time="1.7192" asserts="0" description="AD &amp; ADCS Escalation Auditors Verification Suite (corp.example.com)">
+        <results>
+          <test-case description="B1a: Real .NET ActiveDirectoryAccessRule ACL fidelity on ESC1-Fidelity" name="AD &amp; ADCS Escalation Auditors Verification Suite (corp.example.com).B1a: Real .NET ActiveDirectoryAccessRule ACL fidelity on ESC1-Fidelity" time="0.9297" asserts="0" success="True" result="Success" executed="True" />
+          <test-case description="B1b: Single CA and single template under Set-StrictMode -Version Latest" name="AD &amp; ADCS Escalation Auditors Verification Suite (corp.example.com).B1b: Single CA and single template under Set-StrictMode -Version Latest" time="0.0842" asserts="0" success="True" result="Success" executed="True" />
+          <test-case description="B2-B10: Evaluates PublishedOnly=True across ESC1-ESC9 &amp; benign controls" name="AD &amp; ADCS Escalation Auditors Verification Suite (corp.example.com).B2-B10: Evaluates PublishedOnly=True across ESC1-ESC9 &amp; benign controls" time="0.1747" asserts="0" success="True" result="Success" executed="True" />
+          <test-case description="B9b: Evaluates PublishedOnly=False and catches ESC4-Unpublished" name="AD &amp; ADCS Escalation Auditors Verification Suite (corp.example.com).B9b: Evaluates PublishedOnly=False and catches ESC4-Unpublished" time="0.1049" asserts="0" success="True" result="Success" executed="True" />
+          <test-case description="B11a-B14: Domain sweep evaluates user and computer delegation postures" name="AD &amp; ADCS Escalation Auditors Verification Suite (corp.example.com).B11a-B14: Domain sweep evaluates user and computer delegation postures" time="0.1024" asserts="0" success="True" result="Success" executed="True" />
+          <test-case description="B11b-B13b: -Identity mode exercises computer unconstrained (TP), DC exclusion (TN), and RBCD CommonSecurityDescriptor (TP)" name="AD &amp; ADCS Escalation Auditors Verification Suite (corp.example.com).B11b-B13b: -Identity mode exercises computer unconstrained (TP), DC exclusion (TN), and RBCD CommonSecurityDescriptor (TP)" time="0.0447" asserts="0" success="True" result="Success" executed="True" />
+          <test-case description="B15a: Real .NET ActiveDirectoryAccessRule on AdminSDHolder DACL" name="AD &amp; ADCS Escalation Auditors Verification Suite (corp.example.com).B15a: Real .NET ActiveDirectoryAccessRule on AdminSDHolder DACL" time="0.0808" asserts="0" success="True" result="Success" executed="True" />
+          <test-case description="B15b-B16: AdminSDHolder anomalous ACE + orphaned adminCount=1 while sparing direct &amp; nested protected users" name="AD &amp; ADCS Escalation Auditors Verification Suite (corp.example.com).B15b-B16: AdminSDHolder anomalous ACE + orphaned adminCount=1 while sparing direct &amp; nested protected users" time="0.0842" asserts="0" success="True" result="Success" executed="True" />
+          <test-case description="B17-B20: Detects full DCSync, partial Get-Changes, Filtered-Set, excludes default DC/SYSTEM/DA, and checks Deny-ACE handling" name="AD &amp; ADCS Escalation Auditors Verification Suite (corp.example.com).B17-B20: Detects full DCSync, partial Get-Changes, Filtered-Set, excludes default DC/SYSTEM/DA, and checks Deny-ACE handling" time="0.0807" asserts="0" success="True" result="Success" executed="True" />
+          <test-case description="B19b: ExcludeDefaultPrincipals=False surfaces default principals as Low risk" name="AD &amp; ADCS Escalation Auditors Verification Suite (corp.example.com).B19b: ExcludeDefaultPrincipals=False surfaces default principals as Low risk" time="0.0329" asserts="0" success="True" result="Success" executed="True" />
+        </results>
+      </test-suite>
+    </results>
+  </test-suite>
+</test-results>

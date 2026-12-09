@@ -1,0 +1,148 @@
+
+================================================================================
+[KOALITY ASSURED AUDIT] KOALITY ASSURED -- ANTAGONISTIC SECURITY & SANITIZATION REVIEW
+================================================================================
+Target Repository Root: <ext-repo-pr4>
+Execution Timestamp: 2026-12-09T17:21:27Z
+
+================================================================================
+[KOALITY ASSURED AUDIT] STAGE 1: Zero-Leak Sanitization Audit
+================================================================================
+Scanned 31 repository files for forbidden corporate leaks.
+  [PASS] Zero corporate leaks or proprietary references detected.
+
+================================================================================
+[KOALITY ASSURED AUDIT] STAGE 2: Secret & Private Key Leak Audit
+================================================================================
+Audited 31 repository files for credentials and private keys.
+  [PASS] Zero private keys or credentials present in working tree.
+
+================================================================================
+[KOALITY ASSURED AUDIT] STAGE 3: Cryptographic SHA-256 Hash Inventory
+================================================================================
+  SHA256: 9a60f5623bf6dd3c... .git
+  SHA256: cc98b4982d3ab434... .github/workflows/ci.yml
+  SHA256: 6a0b097e947fe032... .gitignore
+  SHA256: bbc0570514cda862... ActiveDirectory/Get-LocalAdminMembers.ps1
+  SHA256: 80090654a42a17f8... ActiveDirectory/Get-StaleADAccounts.ps1
+  SHA256: 6543b04388bc5e0c... ActiveDirectory/Manage-ADComputer.ps1
+  SHA256: ac4f89124c809b6c... ActiveDirectory/Test-ADAdminSDHolderDrift.ps1
+  SHA256: 9eac3e56830610ce... ActiveDirectory/Test-ADGroupPolicyHygiene.ps1
+  SHA256: be038ae1b72255d9... ActiveDirectory/Test-ADIDNSZoneSecurity.ps1
+  SHA256: 1ad1c28bb7828f8c... ActiveDirectory/Test-ADKerberosDelegation.ps1
+  SHA256: ffacacb729440979... ActiveDirectory/Test-ADLapsHygiene.ps1
+  SHA256: 7bc408bc4acd695a... ActiveDirectory/Test-ADRoastingExposure.ps1
+  SHA256: 70d29e294ddcae49... ActiveDirectory/Test-DCSyncReplicationRights.ps1
+  SHA256: ec0a46008de3e0d2... ADFS/Test-AdfsCertificateSecurity.ps1
+  SHA256: b725f67f310bd82d... ADFS/Test-AdfsExtranetLockoutPosture.ps1
+  ... and 18 additional tracked files hashed.
+  [PASS] Successfully computed SHA-256 fingerprints across 33 repository files.
+
+================================================================================
+[KOALITY ASSURED AUDIT] STAGE 4: Syntax & Structural AST Validation
+================================================================================
+Validated syntax: 21 PowerShell, 2 Python, 1 YAML, 0 JSON.
+  [PASS] All scripts and data files parsed with 0 syntax errors.
+
+================================================================================
+[KOALITY ASSURED AUDIT] STAGE 5: Automated Test Suite Execution
+================================================================================
+[*] Running Python Verification Suite (tests/test_powershell_scripts.py)...
+  [PASS] Python unit tests passed (100% success rate).
+[*] Running PowerShell Pester Test Suite (tests/PowershellScripts.Tests.ps1)...
+  [PASS] Describing Koality Assured PowerShell Scripts Validation Suite
+   Context PowerShell Abstract Syntax Tree Validation
+    [+] Parses 'Get-LocalAdminMembers.ps1' cleanly without AST syntax errors 390ms
+    [+] Parses 'Get-StaleADAccounts.ps1' cleanly without AST syntax errors 62ms
+    [+] Parses 'Manage-ADComputer.ps1' cleanly without AST syntax errors 6ms
+    [+] Parses 'Test-ADAdminSDHolderDrift.ps1' cleanly without AST syntax errors 7ms
+    [+] Parses 'Test-ADGroupPolicyHygiene.ps1' cleanly without AST syntax errors 6ms
+    [+] Parses 'Test-ADIDNSZoneSecurity.ps1' cleanly without AST syntax errors 10ms
+    [+] Parses 'Test-ADKerberosDelegation.ps1' cleanly without AST syntax errors 6ms
+    [+] Parses 'Test-ADLapsHygiene.ps1' cleanly without AST syntax errors 6ms
+    [+] Parses 'Test-ADRoastingExposure.ps1' cleanly without AST syntax errors 7ms
+    [+] Parses 'Test-DCSyncReplicationRights.ps1' cleanly without AST syntax errors 8ms
+    [+] Parses 'Test-AdfsCertificateSecurity.ps1' cleanly without AST syntax errors 6ms
+    [+] Parses 'Test-AdfsExtranetLockoutPosture.ps1' cleanly without AST syntax errors 9ms
+    [+] Parses 'Test-AdfsRelyingPartyTrustPosture.ps1' cleanly without AST syntax errors 6ms
+    [+] Parses 'Test-ADCSAuthorityPosture.ps1' cleanly without AST syntax errors 7ms
+    [+] Parses 'Test-ADCSCertificateTemplates.ps1' cleanly without AST syntax errors 39ms
+    [+] Parses 'Get-ExpiringCertificates.ps1' cleanly without AST syntax errors 7ms
+    [+] Parses 'Set-WindowsTlsHardening.ps1' cleanly without AST syntax errors 7ms
+    [+] Parses 'Test-GraphQLIntrospection.ps1' cleanly without AST syntax errors 6ms
+    [+] Parses 'Compare-WindowsHotfixes.ps1' cleanly without AST syntax errors 6ms
+    [+] Parses 'Convert-YamlToPSCustomObject.ps1' cleanly without AST syntax errors 7ms
+   Context Script Architecture and Metadata Standards
+    [+] Verifies 'Manage-ADComputer.ps1' exists and contains [CmdletBinding()] 52ms
+    [+] Verifies 'Manage-ADComputer.ps1' contains complete comment-based help tags 7ms
+    [+] Verifies 'Test-DCSyncReplicationRights.ps1' exists and contains [CmdletBinding()] 6ms
+    [+] Verifies 'Test-DCSyncReplicationRights.ps1' contains complete comment-based help tags 6ms
+    [+] Verifies 'Get-LocalAdminMembers.ps1' exists and contains [CmdletBinding()] 7ms
+    [+] Verifies 'Get-LocalAdminMembers.ps1' contains complete comment-based help tags 6ms
+    [+] Verifies 'Get-StaleADAccounts.ps1' exists and contains [CmdletBinding()] 6ms
+    [+] Verifies 'Get-StaleADAccounts.ps1' contains complete comment-based help tags 9ms
+    [+] Verifies 'Test-ADKerberosDelegation.ps1' exists and contains [CmdletBinding()] 6ms
+    [+] Verifies 'Test-ADKerberosDelegation.ps1' contains complete comment-based help tags 6ms
+    [+] Verifies 'Test-ADRoastingExposure.ps1' exists and contains [CmdletBinding()] 6ms
+    [+] Verifies 'Test-ADRoastingExposure.ps1' contains complete comment-based help tags 14ms
+    [+] Verifies 'Test-ADAdminSDHolderDrift.ps1' exists and contains [CmdletBinding()] 11ms
+    [+] Verifies 'Test-ADAdminSDHolderDrift.ps1' contains complete comment-based help tags 22ms
+    [+] Verifies 'Test-ADLapsHygiene.ps1' exists and contains [CmdletBinding()] 13ms
+    [+] Verifies 'Test-ADLapsHygiene.ps1' contains complete comment-based help tags 10ms
+    [+] Verifies 'Test-ADGroupPolicyHygiene.ps1' exists and contains [CmdletBinding()] 11ms
+    [+] Verifies 'Test-ADGroupPolicyHygiene.ps1' contains complete comment-based help tags 32ms
+    [+] Verifies 'Test-ADIDNSZoneSecurity.ps1' exists and contains [CmdletBinding()] 12ms
+    [+] Verifies 'Test-ADIDNSZoneSecurity.ps1' contains complete comment-based help tags 93ms
+    [+] Verifies 'Test-ADCSCertificateTemplates.ps1' exists and contains [CmdletBinding()] 21ms
+    [+] Verifies 'Test-ADCSCertificateTemplates.ps1' contains complete comment-based help tags 16ms
+    [+] Verifies 'Test-ADCSAuthorityPosture.ps1' exists and contains [CmdletBinding()] 7ms
+    [+] Verifies 'Test-ADCSAuthorityPosture.ps1' contains complete comment-based help tags 6ms
+    [+] Verifies 'Test-AdfsCertificateSecurity.ps1' exists and contains [CmdletBinding()] 6ms
+    [+] Verifies 'Test-AdfsCertificateSecurity.ps1' contains complete comment-based help tags 6ms
+    [+] Verifies 'Test-AdfsRelyingPartyTrustPosture.ps1' exists and contains [CmdletBinding()] 6ms
+    [+] Verifies 'Test-AdfsRelyingPartyTrustPosture.ps1' contains complete comment-based help tags 7ms
+    [+] Verifies 'Test-AdfsExtranetLockoutPosture.ps1' exists and contains [CmdletBinding()] 6ms
+    [+] Verifies 'Test-AdfsExtranetLockoutPosture.ps1' contains complete comment-based help tags 7ms
+    [+] Verifies 'Get-ExpiringCertificates.ps1' exists and contains [CmdletBinding()] 6ms
+    [+] Verifies 'Get-ExpiringCertificates.ps1' contains complete comment-based help tags 6ms
+    [+] Verifies 'Set-WindowsTlsHardening.ps1' exists and contains [CmdletBinding()] 6ms
+    [+] Verifies 'Set-WindowsTlsHardening.ps1' contains complete comment-based help tags 6ms
+    [+] Verifies 'Test-GraphQLIntrospection.ps1' exists and contains [CmdletBinding()] 7ms
+    [+] Verifies 'Test-GraphQLIntrospection.ps1' contains complete comment-based help tags 6ms
+    [+] Verifies 'Convert-YamlToPSCustomObject.ps1' exists and contains [CmdletBinding()] 6ms
+    [+] Verifies 'Convert-YamlToPSCustomObject.ps1' contains complete comment-based help tags 6ms
+    [+] Verifies 'Compare-WindowsHotfixes.ps1' exists and contains [CmdletBinding()] 7ms
+    [+] Verifies 'Compare-WindowsHotfixes.ps1' contains complete comment-based help tags 10ms
+   Context Utility and Security Execution
+    [+] Converts structured YAML string to native PSCustomObject 98ms
+SCHANNEL Baseline Audit Complete: 1 / 39 settings compliant.
+    [+] Runs Set-WindowsTlsHardening in -AuditOnly mode 579ms
+    [+] Queries local machine hotfixes via Compare-WindowsHotfixes 1.58s
+   Context AD and ADCS Auditor Regression Tests
+    [+] Detects ESC1, ESC4, Account Operators (S-1-5-32-548), and scalar CA/template counts with real ActiveDirectorySecurity 833ms
+    [+] Flags ESC9 when CT_FLAG_NO_SECURITY_EXTENSION (0x00080000) is set on an authentication template 92ms
+    [+] Evaluates msPKI-Certificate-Application-Policy and avoids the @($null) empty-EKU trap 98ms
+    [+] Supports backwards-compatible mock .SecurityIdentifier ACEs and unresolvable NTAccount ACEs safely under StrictMode 82ms
+    [+] Detects anomalous AdminSDHolder ACEs on real ActiveDirectorySecurity objects without StrictMode failures 216ms
+    [+] Queries both users and computers during Test-ADKerberosDelegation domain-wide sweeps 196ms
+    [+] Filters out explicit Deny ACEs in Test-DCSyncReplicationRights while reporting Allow replication ACEs 110ms
+    [+] Does not falsely flag ESC1 on CT_FLAG_ENROLLEE_SUPPLIES_SUBJECT_ALT_NAME (0x00010000) alone while flagging 0x00000001 72ms
+    [+] Classifies DCSync replication GUIDs 1131f6aa (Get-Changes -> High) and 89e95b76 (Filtered-Set -> Medium) accurately 72ms
+Tests completed in 5.15s
+Passed: 72 Failed: 0 Skipped: 0 Pending: 0 Inconclusive: 0
+All 72 Pester tests passed!
+
+================================================================================
+[KOALITY ASSURED AUDIT] REVIEW SUMMARY
+================================================================================
+Audit Stage                         | Status     | Violations
+------------------------------------+------------+-----------
+Zero-Leak Sanitization Check        | PASSED     | 0         
+Secret & Private Key Audit          | PASSED     | 0         
+Cryptographic Hash Inventory        | PASSED     | 0         
+Syntax & AST Validation             | PASSED     | 0         
+Automated Test Suite Execution      | PASSED     | 0         
+
+Review executed across 33 files in 31.59 seconds.
+
+[VERDICT: PASSED] 0 violations detected. Repository meets Koality Assured Security Standards.

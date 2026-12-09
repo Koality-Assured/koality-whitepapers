@@ -1,0 +1,387 @@
+
+
+
+
+
+Describing PKI Validation Module Tests
+   Context Test-CsrRequest.ps1
+    [+] Script file exists 514ms
+    [+] Validates a compliant 2048-bit RSA CSR with SANs 262ms
+    [+] Validates a compliant 4096-bit RSA CSR 28ms
+    [+] Validates a compliant ECC P-384 CSR 33ms
+WARNING: CSR Validation Violation 
+[scratch\ad-adcs-ext-repos\PowerShell-PKI-Tools\tests\fixtures\weak_rsa1024.req]: Insufficient RSA
+ Key Length: Detected 1024 bits, required minimum is 2048 bits.
+    [+] Rejects a weak 1024-bit RSA key 35ms
+WARNING: CSR Validation Violation 
+[scratch\ad-adcs-ext-repos\PowerShell-PKI-Tools\tests\fixtures\no_san.req]: Missing Subject 
+Alternative Name (SAN): RFC 5280 / CA/Browser Forum rules require SAN extension for TLS endpoints.
+    [+] Rejects a CSR missing required Subject Alternative Names 28ms
+WARNING: CSR Validation Violation 
+[scratch\ad-adcs-ext-repos\PowerShell-PKI-Tools\tests\fixtures\wildcard_san.req]: Disallowed 
+Wildcard SAN: 'DNS: *.corp.example.com' violates strict hostname naming policy.
+    [+] Rejects a wildcard SAN when wildcard policy is enforced 28ms
+WARNING: CSR Validation Violation 
+[scratch\ad-adcs-ext-repos\PowerShell-PKI-Tools\tests\fixtures\corrupted_signature.req]: CSR 
+format error: Unable to decode PKCS#10 Certificate Request stream.
+    [+] Rejects a corrupted signature CSR 92ms
+    [+] Supports JSON output flag 62ms
+   Context Test-TlsCipherSupport.ps1
+    [+] Script file exists 51ms
+    [+] Validates parameter block schema 48ms
+Tests completed in 1.19s
+Passed: 11 Failed: 0 Skipped: 0 Pending: 0 Inconclusive: 0
+
+
+TagFilter        : {}
+ExcludeTagFilter : {}
+TestNameFilter   : 
+TotalCount       : 11
+PassedCount      : 11
+FailedCount      : 0
+SkippedCount     : 0
+PendingCount     : 0
+Time             : 00:00:01.1880497
+TestResult       : {@{Describe=PKI Validation Module Tests; Context=Test-CsrRequest.ps1; Name=Script file exists; 
+                   Result=Passed; Passed=True; Time=00:00:00.5147581; FailureMessage=; StackTrace=; ErrorRecord=; 
+                   ParameterizedSuiteName=; Parameters=System.Collections.Specialized.OrderedDictionary}, 
+                   @{Describe=PKI Validation Module Tests; Context=Test-CsrRequest.ps1; Name=Validates a compliant 
+                   2048-bit RSA CSR with SANs; Result=Passed; Passed=True; Time=00:00:00.2621409; FailureMessage=; 
+                   StackTrace=; ErrorRecord=; ParameterizedSuiteName=; 
+                   Parameters=System.Collections.Specialized.OrderedDictionary}, @{Describe=PKI Validation Module 
+                   Tests; Context=Test-CsrRequest.ps1; Name=Validates a compliant 4096-bit RSA CSR; Result=Passed; 
+                   Passed=True; Time=00:00:00.0288556; FailureMessage=; StackTrace=; ErrorRecord=; 
+                   ParameterizedSuiteName=; Parameters=System.Collections.Specialized.OrderedDictionary}, 
+                   @{Describe=PKI Validation Module Tests; Context=Test-CsrRequest.ps1; Name=Validates a compliant ECC 
+                   P-384 CSR; Result=Passed; Passed=True; Time=00:00:00.0332157; FailureMessage=; StackTrace=; 
+                   ErrorRecord=; ParameterizedSuiteName=; 
+                   Parameters=System.Collections.Specialized.OrderedDictionary}...}
+
+{
+    "TagFilter":  [
+                      ""
+                  ],
+    "ExcludeTagFilter":  [
+                             ""
+                         ],
+    "TestNameFilter":  null,
+    "TotalCount":  11,
+    "PassedCount":  11,
+    "FailedCount":  0,
+    "SkippedCount":  0,
+    "PendingCount":  0,
+    "Time":  {
+                 "Ticks":  11880497,
+                 "Days":  0,
+                 "Hours":  0,
+                 "Milliseconds":  188,
+                 "Minutes":  0,
+                 "Seconds":  1,
+                 "TotalDays":  1.375057523148148E-05,
+                 "TotalHours":  0.00033001380555555552,
+                 "TotalMilliseconds":  1188.0497,
+                 "TotalMinutes":  0.019800828333333333,
+                 "TotalSeconds":  1.1880496999999999
+             },
+    "TestResult":  [
+                       {
+                           "Describe":  "PKI Validation Module Tests",
+                           "Context":  "Test-CsrRequest.ps1",
+                           "Name":  "Script file exists",
+                           "Result":  "Passed",
+                           "Passed":  true,
+                           "Time":  {
+                                        "Ticks":  5147581,
+                                        "Days":  0,
+                                        "Hours":  0,
+                                        "Milliseconds":  514,
+                                        "Minutes":  0,
+                                        "Seconds":  0,
+                                        "TotalDays":  5.9578483796296294E-06,
+                                        "TotalHours":  0.0001429883611111111,
+                                        "TotalMilliseconds":  514.7581,
+                                        "TotalMinutes":  0.0085793016666666673,
+                                        "TotalSeconds":  0.5147581
+                                    },
+                           "FailureMessage":  "",
+                           "StackTrace":  "",
+                           "ErrorRecord":  null,
+                           "ParameterizedSuiteName":  "",
+                           "Parameters":  {
+
+                                          }
+                       },
+                       {
+                           "Describe":  "PKI Validation Module Tests",
+                           "Context":  "Test-CsrRequest.ps1",
+                           "Name":  "Validates a compliant 2048-bit RSA CSR with SANs",
+                           "Result":  "Passed",
+                           "Passed":  true,
+                           "Time":  {
+                                        "Ticks":  2621409,
+                                        "Days":  0,
+                                        "Hours":  0,
+                                        "Milliseconds":  262,
+                                        "Minutes":  0,
+                                        "Seconds":  0,
+                                        "TotalDays":  3.0340381944444445E-06,
+                                        "TotalHours":  7.2816916666666661E-05,
+                                        "TotalMilliseconds":  262.1409,
+                                        "TotalMinutes":  0.004369015,
+                                        "TotalSeconds":  0.2621409
+                                    },
+                           "FailureMessage":  "",
+                           "StackTrace":  "",
+                           "ErrorRecord":  null,
+                           "ParameterizedSuiteName":  "",
+                           "Parameters":  {
+
+                                          }
+                       },
+                       {
+                           "Describe":  "PKI Validation Module Tests",
+                           "Context":  "Test-CsrRequest.ps1",
+                           "Name":  "Validates a compliant 4096-bit RSA CSR",
+                           "Result":  "Passed",
+                           "Passed":  true,
+                           "Time":  {
+                                        "Ticks":  288556,
+                                        "Days":  0,
+                                        "Hours":  0,
+                                        "Milliseconds":  28,
+                                        "Minutes":  0,
+                                        "Seconds":  0,
+                                        "TotalDays":  3.3397685185185181E-07,
+                                        "TotalHours":  8.0154444444444435E-06,
+                                        "TotalMilliseconds":  28.855600000000003,
+                                        "TotalMinutes":  0.00048092666666666665,
+                                        "TotalSeconds":  0.0288556
+                                    },
+                           "FailureMessage":  "",
+                           "StackTrace":  "",
+                           "ErrorRecord":  null,
+                           "ParameterizedSuiteName":  "",
+                           "Parameters":  {
+
+                                          }
+                       },
+                       {
+                           "Describe":  "PKI Validation Module Tests",
+                           "Context":  "Test-CsrRequest.ps1",
+                           "Name":  "Validates a compliant ECC P-384 CSR",
+                           "Result":  "Passed",
+                           "Passed":  true,
+                           "Time":  {
+                                        "Ticks":  332157,
+                                        "Days":  0,
+                                        "Hours":  0,
+                                        "Milliseconds":  33,
+                                        "Minutes":  0,
+                                        "Seconds":  0,
+                                        "TotalDays":  3.8444097222222222E-07,
+                                        "TotalHours":  9.2265833333333323E-06,
+                                        "TotalMilliseconds":  33.2157,
+                                        "TotalMinutes":  0.000553595,
+                                        "TotalSeconds":  0.0332157
+                                    },
+                           "FailureMessage":  "",
+                           "StackTrace":  "",
+                           "ErrorRecord":  null,
+                           "ParameterizedSuiteName":  "",
+                           "Parameters":  {
+
+                                          }
+                       },
+                       {
+                           "Describe":  "PKI Validation Module Tests",
+                           "Context":  "Test-CsrRequest.ps1",
+                           "Name":  "Rejects a weak 1024-bit RSA key",
+                           "Result":  "Passed",
+                           "Passed":  true,
+                           "Time":  {
+                                        "Ticks":  354571,
+                                        "Days":  0,
+                                        "Hours":  0,
+                                        "Milliseconds":  35,
+                                        "Minutes":  0,
+                                        "Seconds":  0,
+                                        "TotalDays":  4.1038310185185185E-07,
+                                        "TotalHours":  9.8491944444444444E-06,
+                                        "TotalMilliseconds":  35.457100000000004,
+                                        "TotalMinutes":  0.00059095166666666668,
+                                        "TotalSeconds":  0.0354571
+                                    },
+                           "FailureMessage":  "",
+                           "StackTrace":  "",
+                           "ErrorRecord":  null,
+                           "ParameterizedSuiteName":  "",
+                           "Parameters":  {
+
+                                          }
+                       },
+                       {
+                           "Describe":  "PKI Validation Module Tests",
+                           "Context":  "Test-CsrRequest.ps1",
+                           "Name":  "Rejects a CSR missing required Subject Alternative Names",
+                           "Result":  "Passed",
+                           "Passed":  true,
+                           "Time":  {
+                                        "Ticks":  289885,
+                                        "Days":  0,
+                                        "Hours":  0,
+                                        "Milliseconds":  28,
+                                        "Minutes":  0,
+                                        "Seconds":  0,
+                                        "TotalDays":  3.3551504629629626E-07,
+                                        "TotalHours":  8.0523611111111115E-06,
+                                        "TotalMilliseconds":  28.988500000000002,
+                                        "TotalMinutes":  0.00048314166666666667,
+                                        "TotalSeconds":  0.0289885
+                                    },
+                           "FailureMessage":  "",
+                           "StackTrace":  "",
+                           "ErrorRecord":  null,
+                           "ParameterizedSuiteName":  "",
+                           "Parameters":  {
+
+                                          }
+                       },
+                       {
+                           "Describe":  "PKI Validation Module Tests",
+                           "Context":  "Test-CsrRequest.ps1",
+                           "Name":  "Rejects a wildcard SAN when wildcard policy is enforced",
+                           "Result":  "Passed",
+                           "Passed":  true,
+                           "Time":  {
+                                        "Ticks":  287803,
+                                        "Days":  0,
+                                        "Hours":  0,
+                                        "Milliseconds":  28,
+                                        "Minutes":  0,
+                                        "Seconds":  0,
+                                        "TotalDays":  3.3310532407407406E-07,
+                                        "TotalHours":  7.9945277777777767E-06,
+                                        "TotalMilliseconds":  28.7803,
+                                        "TotalMinutes":  0.00047967166666666668,
+                                        "TotalSeconds":  0.028780299999999998
+                                    },
+                           "FailureMessage":  "",
+                           "StackTrace":  "",
+                           "ErrorRecord":  null,
+                           "ParameterizedSuiteName":  "",
+                           "Parameters":  {
+
+                                          }
+                       },
+                       {
+                           "Describe":  "PKI Validation Module Tests",
+                           "Context":  "Test-CsrRequest.ps1",
+                           "Name":  "Rejects a corrupted signature CSR",
+                           "Result":  "Passed",
+                           "Passed":  true,
+                           "Time":  {
+                                        "Ticks":  928859,
+                                        "Days":  0,
+                                        "Hours":  0,
+                                        "Milliseconds":  92,
+                                        "Minutes":  0,
+                                        "Seconds":  0,
+                                        "TotalDays":  1.0750682870370371E-06,
+                                        "TotalHours":  2.5801638888888888E-05,
+                                        "TotalMilliseconds":  92.8859,
+                                        "TotalMinutes":  0.0015480983333333333,
+                                        "TotalSeconds":  0.0928859
+                                    },
+                           "FailureMessage":  "",
+                           "StackTrace":  "",
+                           "ErrorRecord":  null,
+                           "ParameterizedSuiteName":  "",
+                           "Parameters":  {
+
+                                          }
+                       },
+                       {
+                           "Describe":  "PKI Validation Module Tests",
+                           "Context":  "Test-CsrRequest.ps1",
+                           "Name":  "Supports JSON output flag",
+                           "Result":  "Passed",
+                           "Passed":  true,
+                           "Time":  {
+                                        "Ticks":  625716,
+                                        "Days":  0,
+                                        "Hours":  0,
+                                        "Milliseconds":  62,
+                                        "Minutes":  0,
+                                        "Seconds":  0,
+                                        "TotalDays":  7.2420833333333334E-07,
+                                        "TotalHours":  1.7381E-05,
+                                        "TotalMilliseconds":  62.571600000000004,
+                                        "TotalMinutes":  0.00104286,
+                                        "TotalSeconds":  0.062571599999999991
+                                    },
+                           "FailureMessage":  "",
+                           "StackTrace":  "",
+                           "ErrorRecord":  null,
+                           "ParameterizedSuiteName":  "",
+                           "Parameters":  {
+
+                                          }
+                       },
+                       {
+                           "Describe":  "PKI Validation Module Tests",
+                           "Context":  "Test-TlsCipherSupport.ps1",
+                           "Name":  "Script file exists",
+                           "Result":  "Passed",
+                           "Passed":  true,
+                           "Time":  {
+                                        "Ticks":  514689,
+                                        "Days":  0,
+                                        "Hours":  0,
+                                        "Milliseconds":  51,
+                                        "Minutes":  0,
+                                        "Seconds":  0,
+                                        "TotalDays":  5.9570486111111105E-07,
+                                        "TotalHours":  1.4296916666666665E-05,
+                                        "TotalMilliseconds":  51.468900000000005,
+                                        "TotalMinutes":  0.000857815,
+                                        "TotalSeconds":  0.0514689
+                                    },
+                           "FailureMessage":  "",
+                           "StackTrace":  "",
+                           "ErrorRecord":  null,
+                           "ParameterizedSuiteName":  "",
+                           "Parameters":  {
+
+                                          }
+                       },
+                       {
+                           "Describe":  "PKI Validation Module Tests",
+                           "Context":  "Test-TlsCipherSupport.ps1",
+                           "Name":  "Validates parameter block schema",
+                           "Result":  "Passed",
+                           "Passed":  true,
+                           "Time":  {
+                                        "Ticks":  489271,
+                                        "Days":  0,
+                                        "Hours":  0,
+                                        "Milliseconds":  48,
+                                        "Minutes":  0,
+                                        "Seconds":  0,
+                                        "TotalDays":  5.6628587962962956E-07,
+                                        "TotalHours":  1.3590861111111111E-05,
+                                        "TotalMilliseconds":  48.9271,
+                                        "TotalMinutes":  0.00081545166666666666,
+                                        "TotalSeconds":  0.0489271
+                                    },
+                           "FailureMessage":  "",
+                           "StackTrace":  "",
+                           "ErrorRecord":  null,
+                           "ParameterizedSuiteName":  "",
+                           "Parameters":  {
+
+                                          }
+                       }
+                   ]
+}
+
+

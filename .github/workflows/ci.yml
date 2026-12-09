@@ -51,5 +51,8 @@ jobs:
           python papers/AI-Engineering/commit-bound-proof-gates/supporting/benchmark/verify_sha256_manifest.py
           python -m unittest discover -s papers/AI-Engineering/commit-bound-proof-gates/supporting/benchmark -p "test_*.py" -v
 
+      - name: Verify Security AD/ADCS benchmark sha256 manifest
+        run: python papers/Security/ad-adcs-offline-audit-verification/supporting/benchmark/verify_sha256_manifest.py
+
       - name: Verify evidence traceability matrix
         run: python scripts/verify_traceability.py

@@ -1,0 +1,160 @@
+
+==============================================================================
+[KOALITY ASSURED AUDIT] KOALITY ASSURED ANTAGONISTIC SECURITY AUDIT
+==============================================================================
+Target Repository: <ext-repo-pr1>
+Timestamp: 2026-12-09T17:20:59Z
+
+==============================================================================
+[KOALITY ASSURED AUDIT] STAGE 1: Zero-Leak Sanitization Audit
+==============================================================================
+Scanned 31 repository files for forbidden corporate leaks.
+  [PASS] Zero corporate leaks or proprietary OID references detected.
+
+==============================================================================
+[KOALITY ASSURED AUDIT] STAGE 2: Secret & Private Key Leak Audit
+==============================================================================
+Audited 31 files for private keys and credentials.
+  [PASS] Zero private keys or raw credentials present in working tree.
+
+==============================================================================
+[KOALITY ASSURED AUDIT] STAGE 3: Cryptographic SHA-256 Hash Inventory
+==============================================================================
+  SHA256: a54313f9e3f65e67... .git
+  SHA256: 7b583d3fe1dd93cb... .gitignore
+  SHA256: 15d3b5bb3fab5b38... AGENTS.md
+  SHA256: b3cd70749f1943ee... CONTRIBUTING.md
+  SHA256: f4c6b356b8e285b0... LICENSE
+  SHA256: e1291caac4e8fedf... README.md
+  SHA256: d2da34e4ab4f4764... SECURITY.md
+  SHA256: 3784a9fc6a60cfd6... adversarial_review.py
+  SHA256: def85da9e5e0ceb9... .github/workflows/ci.yml
+  SHA256: 270a812b97a1c5dc... ActiveDirectory/Initialize-PkiAdDelegation.ps1
+  SHA256: c683fc486f3a2a3b... assets/PowerShell-PKI-Tools-banner.svg
+  SHA256: 45b207fcbfa5b93d... assets/PowerShell-PKI-Tools-logo.svg
+  SHA256: 3d3ee7d3b5f46f46... Documentation/Trust-Distribution-Guide.md
+  SHA256: 5c854fb1a4d16ccb... DSC/CSHighIssuingBuild.ps1
+  SHA256: 4ed7e0c2953fec1d... DSC/CSMedIssuingBuild.ps1
+  ... and 18 additional tracked files hashed.
+  [PASS] Generated SHA-256 fingerprints for 33 repository assets.
+
+==============================================================================
+[KOALITY ASSURED AUDIT] STAGE 4: PowerShell AST Syntax Validation
+==============================================================================
+Validating PowerShell syntax for 11 scripts...
+  [PASS] All 11 PowerShell scripts parsed cleanly with 0 syntax errors.
+
+==============================================================================
+[KOALITY ASSURED AUDIT] STAGE 5: Automated Test Suite Execution
+==============================================================================
+[*] Running Python PKI Test Suite (tests/test_pki_framework.py)...
+  [PASS] Python unit tests passed cleanly (100% success).
+[*] Running PowerShell Pester Test Suite (tests/*.Tests.ps1)...
+  [PASS] Describing DSC Configurations Test Suite
+   Context CSRootBuild.ps1
+    [+] File exists at CSRootBuild.ps1 406ms
+    [+] Parses cleanly with zero PowerShell syntax errors 296ms
+    [+] Defines an advanced Param block 77ms
+   Context CSHighIssuingBuild.ps1
+    [+] File exists at CSHighIssuingBuild.ps1 36ms
+    [+] Parses cleanly with zero PowerShell syntax errors 66ms
+    [+] Defines an advanced Param block 68ms
+   Context CSMedIssuingBuild.ps1
+    [+] File exists at CSMedIssuingBuild.ps1 13ms
+    [+] Parses cleanly with zero PowerShell syntax errors 62ms
+    [+] Defines an advanced Param block 78ms
+   Context CSWebDistBuild.ps1
+    [+] File exists at CSWebDistBuild.ps1 19ms
+    [+] Parses cleanly with zero PowerShell syntax errors 68ms
+    [+] Defines an advanced Param block 61ms
+   Context CSNDESBuild.ps1
+    [+] File exists at CSNDESBuild.ps1 13ms
+    [+] Parses cleanly with zero PowerShell syntax errors 56ms
+    [+] Defines an advanced Param block 58ms
+   Context CSRootBuild.ps1 Hardening Assertions
+    [+] Enforces 20-year default validity 29ms
+    [+] Enforces 1-year default CRL period 5ms
+    [+] Contains Empty=True for CDP and AIA in CAPolicy.inf 6ms
+    [+] Suppresses default templates (LoadDefaultTemplates = 0) 7ms
+    [+] Sets CRLFlags = 10 for offline root health checks 7ms
+   Context CSHighIssuingBuild.ps1 Hardening Assertions
+    [+] Contains EnterpriseSubordinateCA type 15ms
+    [+] Outputs subordinate certificate request file 5ms
+    [+] Configures EventFilter = 511 for full SMTP auditing 7ms
+   Context CSWebDistBuild.ps1 IIS Hardening Assertions
+    [+] Enables allowDoubleEscaping for Delta CRLs with plus characters 17ms
+    [+] Registers application/pkix-crl and application/x-x509-ca-cert MIME types 6ms
+Describing PKI Infrastructure and Active Directory Suite
+   Context Active Directory Delegation Script
+    [+] Initialize-PkiAdDelegation.ps1 exists 50ms
+    [+] Parses cleanly without syntax errors 11ms
+    [+] Supports ShouldProcess (-WhatIf / -Confirm) 7ms
+    [+] Defines PKI-Admins, PKI-Auditors, and PKI-Cert-Managers parameters 10ms
+   Context Documentation Integrity
+    [+] Trust-Distribution-Guide.md exists 15ms
+    [+] Contains guidance for Debian/Ubuntu, RHEL/Rocky, macOS, and Windows 7ms
+Describing PKI Validation Module Tests
+   Context Test-CsrRequest.ps1
+    [+] Script file exists 33ms
+    [+] Validates a compliant 2048-bit RSA CSR with SANs 210ms
+    [+] Validates a compliant 4096-bit RSA CSR 36ms
+    [+] Validates a compliant ECC P-384 CSR 28ms
+WARNING: CSR Validation Violation 
+[<ext-repo-pr1>\tests\fixtures\weak_rsa1024.req]: Insufficient RSA Key Length:
+ Detected 1024 bits, required minimum is 2048 bits.
+    [+] Rejects a weak 1024-bit RSA key 35ms
+WARNING: CSR Validation Violation [<ext-repo-pr1>\tests\fixtures\no_san.req]: 
+Missing Subject Alternative Name (SAN): RFC 5280 / CA/Browser Forum rules require SAN extension for TLS endpoints.
+    [+] Rejects a CSR missing required Subject Alternative Names 25ms
+WARNING: CSR Validation Violation 
+[<ext-repo-pr1>\tests\fixtures\wildcard_san.req]: Disallowed Wildcard SAN: 
+'DNS: *.corp.example.com' violates strict hostname naming policy.
+    [+] Rejects a wildcard SAN when wildcard policy is enforced 26ms
+WARNING: CSR Validation Violation 
+[<ext-repo-pr1>\tests\fixtures\corrupted_signature.req]: CSR format error: 
+Unable to decode PKCS#10 Certificate Request stream.
+    [+] Rejects a corrupted signature CSR 77ms
+WARNING: CSR Validation Violation 
+[<ext-repo-pr1>\tests\fixtures\tampered_sig_valid_asn1.req]: Cryptographic 
+signature check failed: The CSR signature is invalid, corrupted, or does not match public key.
+    [+] Rejects a valid-ASN.1 PKCS#10 CSR with a tampered signature 47ms
+WARNING: CSR Validation Violation 
+[<ext-repo-pr1>\tests\fixtures\valid_rsa2048.req]: Disallowed Signature 
+Algorithm: 'sha256RSA' is not in the permitted AllowedSignatureAlgorithms list.
+WARNING: CSR Validation Violation 
+[<ext-repo-pr1>\tests\fixtures\valid_ecc384.req]: Disallowed Signature 
+Algorithm: 'sha384ECDSA' is not in the permitted AllowedSignatureAlgorithms list.
+    [+] Rejects a CSR whose signature algorithm is omitted from AllowedSignatureAlgorithms 72ms
+    [+] Flags UPN otherName SAN (1.3.6.1.4.1.311.20.2.3) ESC1 spoofing indicator in warnings by default 31ms
+WARNING: CSR Validation Violation 
+[<ext-repo-pr1>\tests\fixtures\upn_san_spoof.req]: Disallowed UPN SAN (ESC1 
+spoofing risk): 'UPN: administrator@corp.example.com' (OID 1.3.6.1.4.1.311.20.2.3) is prohibited and conflicts with 
+Subject CN 'lowpriv-user.corp.example.com'.
+    [+] Rejects a UPN otherName SAN CSR when -DisallowUpnSan is enforced 27ms
+WARNING: CSR Validation Violation 
+[<ext-repo-pr1>\tests\fixtures\upn_san_spoof.req]: Disallowed UPN SAN (ESC1 
+spoofing risk): 'UPN: administrator@corp.example.com' (OID 1.3.6.1.4.1.311.20.2.3) is prohibited and conflicts with 
+Subject CN 'lowpriv-user.corp.example.com'.
+    [+] Rejects a UPN otherName SAN CSR when -Strict is enforced 26ms
+    [+] Supports JSON output flag 96ms
+   Context Test-TlsCipherSupport.ps1
+    [+] Script file exists 26ms
+    [+] Validates parameter block schema 14ms
+Tests completed in 2.41s
+Passed: 47 Failed: 0 Skipped: 0 Pending: 0 Inconclusive: 0
+All 47 Pester tests passed!
+
+==============================================================================
+[KOALITY ASSURED AUDIT] AUDIT SUMMARY REPORT
+==============================================================================
+Stage Name                   | Status     | Violations
+-----------------------------+------------+-----------
+Sanitization Check           | PASSED     | 0         
+Secret & Key Audit           | PASSED     | 0         
+Hash Inventory               | PASSED     | 0         
+PowerShell AST Syntax        | PASSED     | 0         
+Test Suite Execution         | PASSED     | 0         
+
+Audit completed in 17.20 seconds.
+
+[VERDICT: APPROVED] 0 violations detected. Repository meets Koality Assured Security Standard.

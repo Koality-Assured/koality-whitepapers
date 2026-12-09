@@ -79,6 +79,20 @@ Evaluates commit-bound proof verification (`HEAD == target_commit_sha`, Git ance
 - [Reproducibility guide](papers/AI-Engineering/commit-bound-proof-gates/supporting/REPRODUCIBILITY.md)
 - [Benchmark package](papers/AI-Engineering/commit-bound-proof-gates/supporting/benchmark/)
 
+### Security
+
+#### Deterministic Offline Verification of Active Directory and AD CS Escalation Auditors
+
+An empirical offline verification of Active Directory, AD CS (ESC1-ESC4, ESC9), PKCS #10 CSR, and GPO snapshot auditors against primary Microsoft protocol specifications and real `.NET` ACL types across synthetic `corp.example.com` fixtures. Documents eight defect sites across seven bug classes, three template blind spots, two CSR policy gaps, and one JSON schema collision on pinned baseline commits alongside post-remediation Fidelity Mode measurements for open upstream pull requests (`PowerShell-PKI-Tools` PR #1, `powershell-scripts` PR #4) and the patched Python snapshot evaluator.
+
+- [Read the paper](papers/Security/ad-adcs-offline-audit-verification/PAPER.md)
+- [Claim-to-evidence ledger](papers/Security/ad-adcs-offline-audit-verification/supporting/CLAIM-TO-EVIDENCE.md)
+- [Primary-source access log](papers/Security/ad-adcs-offline-audit-verification/supporting/SOURCES.md)
+- [Reproducibility guide](papers/Security/ad-adcs-offline-audit-verification/supporting/REPRODUCIBILITY.md)
+- [Public boundary record](papers/Security/ad-adcs-offline-audit-verification/supporting/PUBLIC-BOUNDARY.md)
+- [Benchmark method](papers/Security/ad-adcs-offline-audit-verification/supporting/benchmark/METHOD.md)
+- [Full benchmark package](papers/Security/ad-adcs-offline-audit-verification/supporting/benchmark/)
+
 ## Paper format
 
 Each catalog entry points to a standalone paper at `PAPER.md`. Evidence ledgers, source logs, and reproduction files live in its `supporting/` directory.

@@ -1,0 +1,42 @@
+[
+    {
+        "Fixture":  "corp-ad-gpo-compliant.json",
+        "ExitCode":  0,
+        "Ok":  true,
+        "Status":  "compliant",
+        "Passed":  12,
+        "Failed":  0,
+        "Unknown":  0,
+        "Error":  null
+    },
+    {
+        "Fixture":  "corp-ad-gpo-failing.json",
+        "ExitCode":  1,
+        "Ok":  false,
+        "Status":  "non_compliant",
+        "Passed":  4,
+        "Failed":  8,
+        "Unknown":  0,
+        "Error":  null
+    },
+    {
+        "Fixture":  "corp-ad-gpo-partial.json",
+        "ExitCode":  1,
+        "Ok":  false,
+        "Status":  "insufficient_evidence",
+        "Passed":  4,
+        "Failed":  0,
+        "Unknown":  8,
+        "Error":  null
+    },
+    {
+        "Fixture":  "corp-ad-gpo-invalid-secret.json",
+        "ExitCode":  2,
+        "Ok":  false,
+        "Status":  null,
+        "Passed":  null,
+        "Failed":  null,
+        "Unknown":  null,
+        "Error":  "credential field fixture.metadata.secret is not accepted"
+    }
+]

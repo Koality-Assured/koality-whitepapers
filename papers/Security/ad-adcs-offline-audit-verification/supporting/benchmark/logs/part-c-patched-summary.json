@@ -1,0 +1,69 @@
+{
+    "fixtures": [
+        {
+            "Fixture": "corp-ad-gpo-compliant.json",
+            "ExitCode": 0,
+            "Ok": true,
+            "Status": "compliant",
+            "Passed": 12,
+            "Failed": 0,
+            "Unknown": 0,
+            "Error": null
+        },
+        {
+            "Fixture": "corp-ad-gpo-password-policy.json",
+            "ExitCode": 0,
+            "Ok": true,
+            "Status": "compliant",
+            "Passed": 12,
+            "Failed": 0,
+            "Unknown": 0,
+            "Error": null
+        },
+        {
+            "Fixture": "corp-ad-gpo-failing.json",
+            "ExitCode": 1,
+            "Ok": false,
+            "Status": "non_compliant",
+            "Passed": 4,
+            "Failed": 8,
+            "Unknown": 0,
+            "Error": null
+        },
+        {
+            "Fixture": "corp-ad-gpo-partial.json",
+            "ExitCode": 1,
+            "Ok": false,
+            "Status": "insufficient_evidence",
+            "Passed": 4,
+            "Failed": 0,
+            "Unknown": 8,
+            "Error": null
+        },
+        {
+            "Fixture": "corp-ad-gpo-invalid-secret.json",
+            "ExitCode": 2,
+            "Ok": false,
+            "Status": null,
+            "Passed": null,
+            "Failed": null,
+            "Unknown": null,
+            "Error": "credential field fixture.metadata.secret is not accepted"
+        },
+        {
+            "Fixture": "<stdin:group_policy.password>",
+            "ExitCode": 2,
+            "Ok": false,
+            "Status": null,
+            "Passed": null,
+            "Failed": null,
+            "Unknown": null,
+            "Error": "credential field fixture.group_policy.password is not accepted"
+        }
+    ],
+    "unittest": {
+        "command": "python -m unittest scripts/tests/test_windows_security.py -v",
+        "exit_code": 0,
+        "stderr": "test_ad_compliant_fixture_is_deterministic_and_declares_safety (scripts.tests.test_windows_security.WindowsSecurityEvaluatorTests.test_ad_compliant_fixture_is_deterministic_and_declares_safety) ... ok\ntest_ad_failed_and_missing_controls_are_nonzero (scripts.tests.test_windows_security.WindowsSecurityEvaluatorTests.test_ad_failed_and_missing_controls_are_nonzero) ... ok\ntest_ad_nested_password_policy_paths_evaluate_cleanly (scripts.tests.test_windows_security.WindowsSecurityEvaluatorTests.test_ad_nested_password_policy_paths_evaluate_cleanly) ... ok\ntest_baseline_profile_rejects_empty_and_control_text (scripts.tests.test_windows_security.WindowsSecurityEvaluatorTests.test_baseline_profile_rejects_empty_and_control_text) ... ok\ntest_cli_fixture_path_emits_json_and_returns_findings_code (scripts.tests.test_windows_security.WindowsSecurityEvaluatorTests.test_cli_fixture_path_emits_json_and_returns_findings_code) ... ok\ntest_cli_requires_fixture_and_metadata (scripts.tests.test_windows_security.WindowsSecurityEvaluatorTests.test_cli_requires_fixture_and_metadata) ... usage: python.exe -m unittest [-h] --fixture FIXTURE --scope SCOPE\n                              --authorization-note AUTHORIZATION_NOTE\n                              --baseline-profile BASELINE_PROFILE [--dry-run]\n                              [--json] [--pretty]\npython.exe -m unittest: error: the following arguments are required: --fixture, --scope, --authorization-note, --baseline-profile\nusage: python.exe -m unittest [-h] --fixture FIXTURE --scope SCOPE\n                              --authorization-note AUTHORIZATION_NOTE\n                              --baseline-profile BASELINE_PROFILE [--dry-run]\n                              [--json] [--pretty]\npython.exe -m unittest: error: the following arguments are required: --baseline-profile\nok\ntest_credential_fields_are_rejected_even_for_direct_api_use (scripts.tests.test_windows_security.WindowsSecurityEvaluatorTests.test_credential_fields_are_rejected_even_for_direct_api_use) ... ok\ntest_host_bad_audit_policy_is_reported (scripts.tests.test_windows_security.WindowsSecurityEvaluatorTests.test_host_bad_audit_policy_is_reported) ... ok\ntest_host_compliant_fixture_supports_success_failure_lists (scripts.tests.test_windows_security.WindowsSecurityEvaluatorTests.test_host_compliant_fixture_supports_success_failure_lists) ... ok\ntest_password_credential_keys_rejected_with_fixture_error_and_cli_exit_2 (scripts.tests.test_windows_security.WindowsSecurityEvaluatorTests.test_password_credential_keys_rejected_with_fixture_error_and_cli_exit_2) ... ok\n\n----------------------------------------------------------------------\nRan 10 tests in 0.008s\n\nOK"
+    }
+}

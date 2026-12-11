@@ -1,0 +1,58 @@
+[
+    {
+        "Source":  "fixtures/csr/synth_rsa2048_valid.req",
+        "IsValid":  false,
+        "SignatureValid":  true,
+        "Sha256Fingerprint":  "85A523E5201578FE902A425B92F0580F4A1A7DB09B3B020B6379E7637396B007",
+        "Subject":  "CN=app01.corp.example.com, O=Example Corp, C=US",
+        "ParsedSubject":  {
+                              "CN":  "app01.corp.example.com",
+                              "O":  "Example Corp",
+                              "C":  "US"
+                          },
+        "CommonName":  "app01.corp.example.com",
+        "KeyAlgorithm":  "RSA",
+        "KeySizeBits":  2048,
+        "SignatureAlgorithm":  "sha256RSA",
+        "SubjectAlternativeNames":  [
+                                        "DNS: app01.corp.example.com"
+                                    ],
+        "Extensions":  [
+                           "Subject Alternative Name (2.5.29.17)"
+                       ],
+        "Violations":  [
+                           "Disallowed Signature Algorithm: \u0027sha256RSA\u0027 is not in the permitted AllowedSignatureAlgorithms list."
+                       ],
+        "Warnings":  [
+                         "RSA key size is 2048 bits. NIST and BSI recommend 3072 bits or higher for long-term assurance."
+                     ]
+    },
+    {
+        "Source":  "fixtures/csr/synth_ecc_p256_valid.req",
+        "IsValid":  false,
+        "SignatureValid":  true,
+        "Sha256Fingerprint":  "A4944F5476DEBEAE202D1446BBAAB83FBACFC8D991AED324F184BE0E8C325BD9",
+        "Subject":  "CN=ecc256.corp.example.com, O=Example Corp, C=US",
+        "ParsedSubject":  {
+                              "CN":  "ecc256.corp.example.com",
+                              "O":  "Example Corp",
+                              "C":  "US"
+                          },
+        "CommonName":  "ecc256.corp.example.com",
+        "KeyAlgorithm":  "ECC",
+        "KeySizeBits":  256,
+        "SignatureAlgorithm":  "sha256ECDSA",
+        "SubjectAlternativeNames":  [
+                                        "DNS: ecc256.corp.example.com"
+                                    ],
+        "Extensions":  [
+                           "Subject Alternative Name (2.5.29.17)"
+                       ],
+        "Violations":  [
+                           "Disallowed Signature Algorithm: \u0027sha256ECDSA\u0027 is not in the permitted AllowedSignatureAlgorithms list."
+                       ],
+        "Warnings":  [
+
+                     ]
+    }
+]

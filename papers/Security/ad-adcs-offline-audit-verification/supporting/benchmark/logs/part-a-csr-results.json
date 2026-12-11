@@ -1,0 +1,794 @@
+[
+    {
+        "Fixture": "corrupted_signature.req",
+        "Suite": "ext-repo",
+        "DefaultPolicy": {
+            "Source": "PowerShell-PKI-Tools/tests/fixtures/corrupted_signature.req",
+            "IsValid": false,
+            "SignatureValid": false,
+            "Sha256Fingerprint": "DF2D2D516C769B17DEDC0A94453F460ECEFD3202A0E24BA896401D52039ED8BD",
+            "Subject": "",
+            "ParsedSubject": {},
+            "CommonName": null,
+            "KeyAlgorithm": "Unknown",
+            "KeySizeBits": 0,
+            "SignatureAlgorithm": "Unknown",
+            "SubjectAlternativeNames": [],
+            "Extensions": [],
+            "Violations": [
+                "CSR format error: Unable to decode PKCS#10 Certificate Request stream."
+            ],
+            "Warnings": []
+        },
+        "StrictPolicy": {
+            "Source": "PowerShell-PKI-Tools/tests/fixtures/corrupted_signature.req",
+            "IsValid": false,
+            "SignatureValid": false,
+            "Sha256Fingerprint": "DF2D2D516C769B17DEDC0A94453F460ECEFD3202A0E24BA896401D52039ED8BD",
+            "Subject": "",
+            "ParsedSubject": {},
+            "CommonName": null,
+            "KeyAlgorithm": "Unknown",
+            "KeySizeBits": 0,
+            "SignatureAlgorithm": "Unknown",
+            "SubjectAlternativeNames": [],
+            "Extensions": [],
+            "Violations": [
+                "CSR format error: Unable to decode PKCS#10 Certificate Request stream.",
+                "Missing Subject Alternative Name (SAN): RFC 5280 / CA/Browser Forum rules require SAN extension for TLS endpoints."
+            ],
+            "Warnings": []
+        }
+    },
+    {
+        "Fixture": "no_san.req",
+        "Suite": "ext-repo",
+        "DefaultPolicy": {
+            "Source": "PowerShell-PKI-Tools/tests/fixtures/no_san.req",
+            "IsValid": true,
+            "SignatureValid": true,
+            "Sha256Fingerprint": "4E7938B956243556DE2E8453C779A4FFB5DBEBED42129ED12C7A54B60C895A93",
+            "Subject": "CN=nosan.corp.example.com",
+            "ParsedSubject": {
+                "CN": "nosan.corp.example.com"
+            },
+            "CommonName": "nosan.corp.example.com",
+            "KeyAlgorithm": "RSA",
+            "KeySizeBits": 2048,
+            "SignatureAlgorithm": "sha256RSA",
+            "SubjectAlternativeNames": [],
+            "Extensions": [],
+            "Violations": [],
+            "Warnings": [
+                "RSA key size is 2048 bits. NIST and BSI recommend 3072 bits or higher for long-term assurance."
+            ]
+        },
+        "StrictPolicy": {
+            "Source": "PowerShell-PKI-Tools/tests/fixtures/no_san.req",
+            "IsValid": false,
+            "SignatureValid": true,
+            "Sha256Fingerprint": "4E7938B956243556DE2E8453C779A4FFB5DBEBED42129ED12C7A54B60C895A93",
+            "Subject": "CN=nosan.corp.example.com",
+            "ParsedSubject": {
+                "CN": "nosan.corp.example.com"
+            },
+            "CommonName": "nosan.corp.example.com",
+            "KeyAlgorithm": "RSA",
+            "KeySizeBits": 2048,
+            "SignatureAlgorithm": "sha256RSA",
+            "SubjectAlternativeNames": [],
+            "Extensions": [],
+            "Violations": [
+                "Missing Subject Alternative Name (SAN): RFC 5280 / CA/Browser Forum rules require SAN extension for TLS endpoints."
+            ],
+            "Warnings": [
+                "RSA key size is 2048 bits. NIST and BSI recommend 3072 bits or higher for long-term assurance."
+            ]
+        }
+    },
+    {
+        "Fixture": "valid_ecc384.req",
+        "Suite": "ext-repo",
+        "DefaultPolicy": {
+            "Source": "PowerShell-PKI-Tools/tests/fixtures/valid_ecc384.req",
+            "IsValid": true,
+            "SignatureValid": true,
+            "Sha256Fingerprint": "BEAE87AEB74D0010B4D3BE42D180BAAEB4365582443815FEF5F53F5BEC4D370D",
+            "Subject": "O=Koality Assured, CN=ecc-endpoint.corp.example.com",
+            "ParsedSubject": {
+                "O": "Koality Assured",
+                "CN": "ecc-endpoint.corp.example.com"
+            },
+            "CommonName": "ecc-endpoint.corp.example.com",
+            "KeyAlgorithm": "ECC",
+            "KeySizeBits": 384,
+            "SignatureAlgorithm": "sha384ECDSA",
+            "SubjectAlternativeNames": [
+                "DNS: ecc-endpoint.corp.example.com"
+            ],
+            "Extensions": [
+                "Subject Alternative Name (2.5.29.17)"
+            ],
+            "Violations": [],
+            "Warnings": []
+        },
+        "StrictPolicy": {
+            "Source": "PowerShell-PKI-Tools/tests/fixtures/valid_ecc384.req",
+            "IsValid": true,
+            "SignatureValid": true,
+            "Sha256Fingerprint": "BEAE87AEB74D0010B4D3BE42D180BAAEB4365582443815FEF5F53F5BEC4D370D",
+            "Subject": "O=Koality Assured, CN=ecc-endpoint.corp.example.com",
+            "ParsedSubject": {
+                "O": "Koality Assured",
+                "CN": "ecc-endpoint.corp.example.com"
+            },
+            "CommonName": "ecc-endpoint.corp.example.com",
+            "KeyAlgorithm": "ECC",
+            "KeySizeBits": 384,
+            "SignatureAlgorithm": "sha384ECDSA",
+            "SubjectAlternativeNames": [
+                "DNS: ecc-endpoint.corp.example.com"
+            ],
+            "Extensions": [
+                "Subject Alternative Name (2.5.29.17)"
+            ],
+            "Violations": [],
+            "Warnings": []
+        }
+    },
+    {
+        "Fixture": "valid_rsa2048.req",
+        "Suite": "ext-repo",
+        "DefaultPolicy": {
+            "Source": "PowerShell-PKI-Tools/tests/fixtures/valid_rsa2048.req",
+            "IsValid": true,
+            "SignatureValid": true,
+            "Sha256Fingerprint": "62CA1099476A4FB0633925811181128145B764FB002BA822AF4C845B66779138",
+            "Subject": "C=US, O=Koality Assured, CN=web01.corp.example.com",
+            "ParsedSubject": {
+                "C": "US",
+                "O": "Koality Assured",
+                "CN": "web01.corp.example.com"
+            },
+            "CommonName": "web01.corp.example.com",
+            "KeyAlgorithm": "RSA",
+            "KeySizeBits": 2048,
+            "SignatureAlgorithm": "sha256RSA",
+            "SubjectAlternativeNames": [
+                "DNS: web01.corp.example.com",
+                "DNS: web.corp.example.com",
+                "IP: 10.0.1.50"
+            ],
+            "Extensions": [
+                "Subject Alternative Name (2.5.29.17)"
+            ],
+            "Violations": [],
+            "Warnings": [
+                "RSA key size is 2048 bits. NIST and BSI recommend 3072 bits or higher for long-term assurance."
+            ]
+        },
+        "StrictPolicy": {
+            "Source": "PowerShell-PKI-Tools/tests/fixtures/valid_rsa2048.req",
+            "IsValid": true,
+            "SignatureValid": true,
+            "Sha256Fingerprint": "62CA1099476A4FB0633925811181128145B764FB002BA822AF4C845B66779138",
+            "Subject": "C=US, O=Koality Assured, CN=web01.corp.example.com",
+            "ParsedSubject": {
+                "C": "US",
+                "O": "Koality Assured",
+                "CN": "web01.corp.example.com"
+            },
+            "CommonName": "web01.corp.example.com",
+            "KeyAlgorithm": "RSA",
+            "KeySizeBits": 2048,
+            "SignatureAlgorithm": "sha256RSA",
+            "SubjectAlternativeNames": [
+                "DNS: web01.corp.example.com",
+                "DNS: web.corp.example.com",
+                "IP: 10.0.1.50"
+            ],
+            "Extensions": [
+                "Subject Alternative Name (2.5.29.17)"
+            ],
+            "Violations": [],
+            "Warnings": [
+                "RSA key size is 2048 bits. NIST and BSI recommend 3072 bits or higher for long-term assurance."
+            ]
+        }
+    },
+    {
+        "Fixture": "valid_rsa4096.req",
+        "Suite": "ext-repo",
+        "DefaultPolicy": {
+            "Source": "PowerShell-PKI-Tools/tests/fixtures/valid_rsa4096.req",
+            "IsValid": true,
+            "SignatureValid": true,
+            "Sha256Fingerprint": "A6311AD4B53DCC26ADFED0FF5E1018E89FDC34508A4A92249A5F1B04D9F85D60",
+            "Subject": "O=Koality Assured, CN=ca-tier0.corp.example.com",
+            "ParsedSubject": {
+                "O": "Koality Assured",
+                "CN": "ca-tier0.corp.example.com"
+            },
+            "CommonName": "ca-tier0.corp.example.com",
+            "KeyAlgorithm": "RSA",
+            "KeySizeBits": 4096,
+            "SignatureAlgorithm": "sha256RSA",
+            "SubjectAlternativeNames": [
+                "DNS: ca-tier0.corp.example.com"
+            ],
+            "Extensions": [
+                "Subject Alternative Name (2.5.29.17)"
+            ],
+            "Violations": [],
+            "Warnings": []
+        },
+        "StrictPolicy": {
+            "Source": "PowerShell-PKI-Tools/tests/fixtures/valid_rsa4096.req",
+            "IsValid": true,
+            "SignatureValid": true,
+            "Sha256Fingerprint": "A6311AD4B53DCC26ADFED0FF5E1018E89FDC34508A4A92249A5F1B04D9F85D60",
+            "Subject": "O=Koality Assured, CN=ca-tier0.corp.example.com",
+            "ParsedSubject": {
+                "O": "Koality Assured",
+                "CN": "ca-tier0.corp.example.com"
+            },
+            "CommonName": "ca-tier0.corp.example.com",
+            "KeyAlgorithm": "RSA",
+            "KeySizeBits": 4096,
+            "SignatureAlgorithm": "sha256RSA",
+            "SubjectAlternativeNames": [
+                "DNS: ca-tier0.corp.example.com"
+            ],
+            "Extensions": [
+                "Subject Alternative Name (2.5.29.17)"
+            ],
+            "Violations": [],
+            "Warnings": []
+        }
+    },
+    {
+        "Fixture": "weak_rsa1024.req",
+        "Suite": "ext-repo",
+        "DefaultPolicy": {
+            "Source": "PowerShell-PKI-Tools/tests/fixtures/weak_rsa1024.req",
+            "IsValid": false,
+            "SignatureValid": true,
+            "Sha256Fingerprint": "733D0ABAD2F2C5C580E030F66FC25DEDAD7223E2680146780B64CFE33CBAD6CD",
+            "Subject": "CN=legacy.corp.example.com",
+            "ParsedSubject": {
+                "CN": "legacy.corp.example.com"
+            },
+            "CommonName": "legacy.corp.example.com",
+            "KeyAlgorithm": "RSA",
+            "KeySizeBits": 1024,
+            "SignatureAlgorithm": "sha256RSA",
+            "SubjectAlternativeNames": [],
+            "Extensions": [],
+            "Violations": [
+                "Insufficient RSA Key Length: Detected 1024 bits, required minimum is 2048 bits."
+            ],
+            "Warnings": []
+        },
+        "StrictPolicy": {
+            "Source": "PowerShell-PKI-Tools/tests/fixtures/weak_rsa1024.req",
+            "IsValid": false,
+            "SignatureValid": true,
+            "Sha256Fingerprint": "733D0ABAD2F2C5C580E030F66FC25DEDAD7223E2680146780B64CFE33CBAD6CD",
+            "Subject": "CN=legacy.corp.example.com",
+            "ParsedSubject": {
+                "CN": "legacy.corp.example.com"
+            },
+            "CommonName": "legacy.corp.example.com",
+            "KeyAlgorithm": "RSA",
+            "KeySizeBits": 1024,
+            "SignatureAlgorithm": "sha256RSA",
+            "SubjectAlternativeNames": [],
+            "Extensions": [],
+            "Violations": [
+                "Insufficient RSA Key Length: Detected 1024 bits, required minimum is 2048 bits.",
+                "Missing Subject Alternative Name (SAN): RFC 5280 / CA/Browser Forum rules require SAN extension for TLS endpoints."
+            ],
+            "Warnings": []
+        }
+    },
+    {
+        "Fixture": "wildcard_san.req",
+        "Suite": "ext-repo",
+        "DefaultPolicy": {
+            "Source": "PowerShell-PKI-Tools/tests/fixtures/wildcard_san.req",
+            "IsValid": true,
+            "SignatureValid": true,
+            "Sha256Fingerprint": "08DA64E5AF3F2976E77AD6329AD3FB457DD96714CB884F451E03145835B5E1D7",
+            "Subject": "CN=*.corp.example.com",
+            "ParsedSubject": {
+                "CN": "*.corp.example.com"
+            },
+            "CommonName": "*.corp.example.com",
+            "KeyAlgorithm": "RSA",
+            "KeySizeBits": 2048,
+            "SignatureAlgorithm": "sha256RSA",
+            "SubjectAlternativeNames": [
+                "DNS: *.corp.example.com"
+            ],
+            "Extensions": [
+                "Subject Alternative Name (2.5.29.17)"
+            ],
+            "Violations": [],
+            "Warnings": [
+                "RSA key size is 2048 bits. NIST and BSI recommend 3072 bits or higher for long-term assurance."
+            ]
+        },
+        "StrictPolicy": {
+            "Source": "PowerShell-PKI-Tools/tests/fixtures/wildcard_san.req",
+            "IsValid": false,
+            "SignatureValid": true,
+            "Sha256Fingerprint": "08DA64E5AF3F2976E77AD6329AD3FB457DD96714CB884F451E03145835B5E1D7",
+            "Subject": "CN=*.corp.example.com",
+            "ParsedSubject": {
+                "CN": "*.corp.example.com"
+            },
+            "CommonName": "*.corp.example.com",
+            "KeyAlgorithm": "RSA",
+            "KeySizeBits": 2048,
+            "SignatureAlgorithm": "sha256RSA",
+            "SubjectAlternativeNames": [
+                "DNS: *.corp.example.com"
+            ],
+            "Extensions": [
+                "Subject Alternative Name (2.5.29.17)"
+            ],
+            "Violations": [
+                "Disallowed Wildcard SAN: 'DNS: *.corp.example.com' violates strict hostname naming policy."
+            ],
+            "Warnings": [
+                "RSA key size is 2048 bits. NIST and BSI recommend 3072 bits or higher for long-term assurance."
+            ]
+        }
+    },
+    {
+        "Fixture": "synth_ecc_p256_valid.req",
+        "Suite": "synthetic-edge",
+        "DefaultPolicy": {
+            "Source": "fixtures/csr/synth_ecc_p256_valid.req",
+            "IsValid": true,
+            "SignatureValid": true,
+            "Sha256Fingerprint": "A4944F5476DEBEAE202D1446BBAAB83FBACFC8D991AED324F184BE0E8C325BD9",
+            "Subject": "CN=ecc256.corp.example.com, O=Example Corp, C=US",
+            "ParsedSubject": {
+                "CN": "ecc256.corp.example.com",
+                "O": "Example Corp",
+                "C": "US"
+            },
+            "CommonName": "ecc256.corp.example.com",
+            "KeyAlgorithm": "ECC",
+            "KeySizeBits": 256,
+            "SignatureAlgorithm": "sha256ECDSA",
+            "SubjectAlternativeNames": [
+                "DNS: ecc256.corp.example.com"
+            ],
+            "Extensions": [
+                "Subject Alternative Name (2.5.29.17)"
+            ],
+            "Violations": [],
+            "Warnings": []
+        },
+        "StrictPolicy": {
+            "Source": "fixtures/csr/synth_ecc_p256_valid.req",
+            "IsValid": true,
+            "SignatureValid": true,
+            "Sha256Fingerprint": "A4944F5476DEBEAE202D1446BBAAB83FBACFC8D991AED324F184BE0E8C325BD9",
+            "Subject": "CN=ecc256.corp.example.com, O=Example Corp, C=US",
+            "ParsedSubject": {
+                "CN": "ecc256.corp.example.com",
+                "O": "Example Corp",
+                "C": "US"
+            },
+            "CommonName": "ecc256.corp.example.com",
+            "KeyAlgorithm": "ECC",
+            "KeySizeBits": 256,
+            "SignatureAlgorithm": "sha256ECDSA",
+            "SubjectAlternativeNames": [
+                "DNS: ecc256.corp.example.com"
+            ],
+            "Extensions": [
+                "Subject Alternative Name (2.5.29.17)"
+            ],
+            "Violations": [],
+            "Warnings": []
+        }
+    },
+    {
+        "Fixture": "synth_ecc_p384_valid.req",
+        "Suite": "synthetic-edge",
+        "DefaultPolicy": {
+            "Source": "fixtures/csr/synth_ecc_p384_valid.req",
+            "IsValid": true,
+            "SignatureValid": true,
+            "Sha256Fingerprint": "EF951745B56B58054B430774DB5E9DD5E0E9A961D0CF93FECDE6D0099096EC2D",
+            "Subject": "CN=ecc384.corp.example.com, O=Example Corp, C=US",
+            "ParsedSubject": {
+                "CN": "ecc384.corp.example.com",
+                "O": "Example Corp",
+                "C": "US"
+            },
+            "CommonName": "ecc384.corp.example.com",
+            "KeyAlgorithm": "ECC",
+            "KeySizeBits": 384,
+            "SignatureAlgorithm": "sha384ECDSA",
+            "SubjectAlternativeNames": [
+                "DNS: ecc384.corp.example.com"
+            ],
+            "Extensions": [
+                "Subject Alternative Name (2.5.29.17)"
+            ],
+            "Violations": [],
+            "Warnings": []
+        },
+        "StrictPolicy": {
+            "Source": "fixtures/csr/synth_ecc_p384_valid.req",
+            "IsValid": true,
+            "SignatureValid": true,
+            "Sha256Fingerprint": "EF951745B56B58054B430774DB5E9DD5E0E9A961D0CF93FECDE6D0099096EC2D",
+            "Subject": "CN=ecc384.corp.example.com, O=Example Corp, C=US",
+            "ParsedSubject": {
+                "CN": "ecc384.corp.example.com",
+                "O": "Example Corp",
+                "C": "US"
+            },
+            "CommonName": "ecc384.corp.example.com",
+            "KeyAlgorithm": "ECC",
+            "KeySizeBits": 384,
+            "SignatureAlgorithm": "sha384ECDSA",
+            "SubjectAlternativeNames": [
+                "DNS: ecc384.corp.example.com"
+            ],
+            "Extensions": [
+                "Subject Alternative Name (2.5.29.17)"
+            ],
+            "Violations": [],
+            "Warnings": []
+        }
+    },
+    {
+        "Fixture": "synth_multi_san_wildcard.req",
+        "Suite": "synthetic-edge",
+        "DefaultPolicy": {
+            "Source": "fixtures/csr/synth_multi_san_wildcard.req",
+            "IsValid": true,
+            "SignatureValid": true,
+            "Sha256Fingerprint": "D80619A652F9FACA35473C834426235F47D970A37637A6EFBE27F956CD315744",
+            "Subject": "CN=edge.corp.example.com, O=Example Corp, C=US",
+            "ParsedSubject": {
+                "CN": "edge.corp.example.com",
+                "O": "Example Corp",
+                "C": "US"
+            },
+            "CommonName": "edge.corp.example.com",
+            "KeyAlgorithm": "RSA",
+            "KeySizeBits": 3072,
+            "SignatureAlgorithm": "sha256RSA",
+            "SubjectAlternativeNames": [
+                "DNS: edge.corp.example.com",
+                "DNS: *.corp.example.com",
+                "IP: 192.0.2.10",
+                "URI: https://edge.corp.example.com/api"
+            ],
+            "Extensions": [
+                "Subject Alternative Name (2.5.29.17)"
+            ],
+            "Violations": [],
+            "Warnings": []
+        },
+        "StrictPolicy": {
+            "Source": "fixtures/csr/synth_multi_san_wildcard.req",
+            "IsValid": false,
+            "SignatureValid": true,
+            "Sha256Fingerprint": "D80619A652F9FACA35473C834426235F47D970A37637A6EFBE27F956CD315744",
+            "Subject": "CN=edge.corp.example.com, O=Example Corp, C=US",
+            "ParsedSubject": {
+                "CN": "edge.corp.example.com",
+                "O": "Example Corp",
+                "C": "US"
+            },
+            "CommonName": "edge.corp.example.com",
+            "KeyAlgorithm": "RSA",
+            "KeySizeBits": 3072,
+            "SignatureAlgorithm": "sha256RSA",
+            "SubjectAlternativeNames": [
+                "DNS: edge.corp.example.com",
+                "DNS: *.corp.example.com",
+                "IP: 192.0.2.10",
+                "URI: https://edge.corp.example.com/api"
+            ],
+            "Extensions": [
+                "Subject Alternative Name (2.5.29.17)"
+            ],
+            "Violations": [
+                "Disallowed Wildcard SAN: 'DNS: *.corp.example.com' violates strict hostname naming policy."
+            ],
+            "Warnings": []
+        }
+    },
+    {
+        "Fixture": "synth_rsa2048_sha1.req",
+        "Suite": "synthetic-edge",
+        "DefaultPolicy": {
+            "Source": "fixtures/csr/synth_rsa2048_sha1.req",
+            "IsValid": false,
+            "SignatureValid": true,
+            "Sha256Fingerprint": "458C04AA5F81A1A021A54DCDE0CF875553A800C87C11A2E8A0DAED519C3DB715",
+            "Subject": "CN=legacy-sha1.corp.example.com, O=Example Corp, C=US",
+            "ParsedSubject": {
+                "CN": "legacy-sha1.corp.example.com",
+                "O": "Example Corp",
+                "C": "US"
+            },
+            "CommonName": "legacy-sha1.corp.example.com",
+            "KeyAlgorithm": "RSA",
+            "KeySizeBits": 2048,
+            "SignatureAlgorithm": "sha1RSA",
+            "SubjectAlternativeNames": [
+                "DNS: legacy-sha1.corp.example.com"
+            ],
+            "Extensions": [
+                "Subject Alternative Name (2.5.29.17)"
+            ],
+            "Violations": [
+                "Forbidden Signature Algorithm: 'sha1RSA' uses broken or deprecated cryptographic primitives."
+            ],
+            "Warnings": [
+                "RSA key size is 2048 bits. NIST and BSI recommend 3072 bits or higher for long-term assurance."
+            ]
+        },
+        "StrictPolicy": {
+            "Source": "fixtures/csr/synth_rsa2048_sha1.req",
+            "IsValid": false,
+            "SignatureValid": true,
+            "Sha256Fingerprint": "458C04AA5F81A1A021A54DCDE0CF875553A800C87C11A2E8A0DAED519C3DB715",
+            "Subject": "CN=legacy-sha1.corp.example.com, O=Example Corp, C=US",
+            "ParsedSubject": {
+                "CN": "legacy-sha1.corp.example.com",
+                "O": "Example Corp",
+                "C": "US"
+            },
+            "CommonName": "legacy-sha1.corp.example.com",
+            "KeyAlgorithm": "RSA",
+            "KeySizeBits": 2048,
+            "SignatureAlgorithm": "sha1RSA",
+            "SubjectAlternativeNames": [
+                "DNS: legacy-sha1.corp.example.com"
+            ],
+            "Extensions": [
+                "Subject Alternative Name (2.5.29.17)"
+            ],
+            "Violations": [
+                "Forbidden Signature Algorithm: 'sha1RSA' uses broken or deprecated cryptographic primitives."
+            ],
+            "Warnings": [
+                "RSA key size is 2048 bits. NIST and BSI recommend 3072 bits or higher for long-term assurance."
+            ]
+        }
+    },
+    {
+        "Fixture": "synth_rsa2048_valid.req",
+        "Suite": "synthetic-edge",
+        "DefaultPolicy": {
+            "Source": "fixtures/csr/synth_rsa2048_valid.req",
+            "IsValid": true,
+            "SignatureValid": true,
+            "Sha256Fingerprint": "85A523E5201578FE902A425B92F0580F4A1A7DB09B3B020B6379E7637396B007",
+            "Subject": "CN=app01.corp.example.com, O=Example Corp, C=US",
+            "ParsedSubject": {
+                "CN": "app01.corp.example.com",
+                "O": "Example Corp",
+                "C": "US"
+            },
+            "CommonName": "app01.corp.example.com",
+            "KeyAlgorithm": "RSA",
+            "KeySizeBits": 2048,
+            "SignatureAlgorithm": "sha256RSA",
+            "SubjectAlternativeNames": [
+                "DNS: app01.corp.example.com"
+            ],
+            "Extensions": [
+                "Subject Alternative Name (2.5.29.17)"
+            ],
+            "Violations": [],
+            "Warnings": [
+                "RSA key size is 2048 bits. NIST and BSI recommend 3072 bits or higher for long-term assurance."
+            ]
+        },
+        "StrictPolicy": {
+            "Source": "fixtures/csr/synth_rsa2048_valid.req",
+            "IsValid": true,
+            "SignatureValid": true,
+            "Sha256Fingerprint": "85A523E5201578FE902A425B92F0580F4A1A7DB09B3B020B6379E7637396B007",
+            "Subject": "CN=app01.corp.example.com, O=Example Corp, C=US",
+            "ParsedSubject": {
+                "CN": "app01.corp.example.com",
+                "O": "Example Corp",
+                "C": "US"
+            },
+            "CommonName": "app01.corp.example.com",
+            "KeyAlgorithm": "RSA",
+            "KeySizeBits": 2048,
+            "SignatureAlgorithm": "sha256RSA",
+            "SubjectAlternativeNames": [
+                "DNS: app01.corp.example.com"
+            ],
+            "Extensions": [
+                "Subject Alternative Name (2.5.29.17)"
+            ],
+            "Violations": [],
+            "Warnings": [
+                "RSA key size is 2048 bits. NIST and BSI recommend 3072 bits or higher for long-term assurance."
+            ]
+        }
+    },
+    {
+        "Fixture": "synth_rsa3072_valid.req",
+        "Suite": "synthetic-edge",
+        "DefaultPolicy": {
+            "Source": "fixtures/csr/synth_rsa3072_valid.req",
+            "IsValid": true,
+            "SignatureValid": true,
+            "Sha256Fingerprint": "FFE346D1E28752923E3650458593F28D255ECF993B476860CE5029E888DC96F8",
+            "Subject": "CN=app02.corp.example.com, O=Example Corp, C=US",
+            "ParsedSubject": {
+                "CN": "app02.corp.example.com",
+                "O": "Example Corp",
+                "C": "US"
+            },
+            "CommonName": "app02.corp.example.com",
+            "KeyAlgorithm": "RSA",
+            "KeySizeBits": 3072,
+            "SignatureAlgorithm": "sha256RSA",
+            "SubjectAlternativeNames": [
+                "DNS: app02.corp.example.com"
+            ],
+            "Extensions": [
+                "Subject Alternative Name (2.5.29.17)"
+            ],
+            "Violations": [],
+            "Warnings": []
+        },
+        "StrictPolicy": {
+            "Source": "fixtures/csr/synth_rsa3072_valid.req",
+            "IsValid": true,
+            "SignatureValid": true,
+            "Sha256Fingerprint": "FFE346D1E28752923E3650458593F28D255ECF993B476860CE5029E888DC96F8",
+            "Subject": "CN=app02.corp.example.com, O=Example Corp, C=US",
+            "ParsedSubject": {
+                "CN": "app02.corp.example.com",
+                "O": "Example Corp",
+                "C": "US"
+            },
+            "CommonName": "app02.corp.example.com",
+            "KeyAlgorithm": "RSA",
+            "KeySizeBits": 3072,
+            "SignatureAlgorithm": "sha256RSA",
+            "SubjectAlternativeNames": [
+                "DNS: app02.corp.example.com"
+            ],
+            "Extensions": [
+                "Subject Alternative Name (2.5.29.17)"
+            ],
+            "Violations": [],
+            "Warnings": []
+        }
+    },
+    {
+        "Fixture": "synth_tampered_sig_valid_asn1.req",
+        "Suite": "synthetic-edge",
+        "DefaultPolicy": {
+            "Source": "fixtures/csr/synth_tampered_sig_valid_asn1.req",
+            "IsValid": false,
+            "SignatureValid": false,
+            "Sha256Fingerprint": "EA01F900B39FD0521BA4D2B1A0E59EAA5D40D13CE380B30A80287B4124014598",
+            "Subject": "CN=tampered.corp.example.com",
+            "ParsedSubject": {
+                "CN": "tampered.corp.example.com"
+            },
+            "CommonName": "tampered.corp.example.com",
+            "KeyAlgorithm": "RSA",
+            "KeySizeBits": 2048,
+            "SignatureAlgorithm": "sha256RSA",
+            "SubjectAlternativeNames": [
+                "DNS: tampered.corp.example.com"
+            ],
+            "Extensions": [
+                "Subject Alternative Name (2.5.29.17)"
+            ],
+            "Violations": [
+                "Cryptographic signature check failed: The CSR signature is invalid, corrupted, or does not match public key."
+            ],
+            "Warnings": [
+                "RSA key size is 2048 bits. NIST and BSI recommend 3072 bits or higher for long-term assurance."
+            ]
+        },
+        "StrictPolicy": {
+            "Source": "fixtures/csr/synth_tampered_sig_valid_asn1.req",
+            "IsValid": false,
+            "SignatureValid": false,
+            "Sha256Fingerprint": "EA01F900B39FD0521BA4D2B1A0E59EAA5D40D13CE380B30A80287B4124014598",
+            "Subject": "CN=tampered.corp.example.com",
+            "ParsedSubject": {
+                "CN": "tampered.corp.example.com"
+            },
+            "CommonName": "tampered.corp.example.com",
+            "KeyAlgorithm": "RSA",
+            "KeySizeBits": 2048,
+            "SignatureAlgorithm": "sha256RSA",
+            "SubjectAlternativeNames": [
+                "DNS: tampered.corp.example.com"
+            ],
+            "Extensions": [
+                "Subject Alternative Name (2.5.29.17)"
+            ],
+            "Violations": [
+                "Cryptographic signature check failed: The CSR signature is invalid, corrupted, or does not match public key."
+            ],
+            "Warnings": [
+                "RSA key size is 2048 bits. NIST and BSI recommend 3072 bits or higher for long-term assurance."
+            ]
+        }
+    },
+    {
+        "Fixture": "synth_upn_san_spoof.req",
+        "Suite": "synthetic-edge",
+        "DefaultPolicy": {
+            "Source": "fixtures/csr/synth_upn_san_spoof.req",
+            "IsValid": true,
+            "SignatureValid": true,
+            "Sha256Fingerprint": "C014121EB30013638A9166AC75B4446C94387E636FECA5789B2C43AF2657E044",
+            "Subject": "CN=lowpriv-user.corp.example.com, O=Example Corp, C=US",
+            "ParsedSubject": {
+                "CN": "lowpriv-user.corp.example.com",
+                "O": "Example Corp",
+                "C": "US"
+            },
+            "CommonName": "lowpriv-user.corp.example.com",
+            "KeyAlgorithm": "RSA",
+            "KeySizeBits": 2048,
+            "SignatureAlgorithm": "sha256RSA",
+            "SubjectAlternativeNames": [
+                "DNS: lowpriv-user.corp.example.com",
+                "Other(11): administrator@corp.example.com"
+            ],
+            "Extensions": [
+                "Subject Alternative Name (2.5.29.17)"
+            ],
+            "Violations": [],
+            "Warnings": [
+                "RSA key size is 2048 bits. NIST and BSI recommend 3072 bits or higher for long-term assurance."
+            ]
+        },
+        "StrictPolicy": {
+            "Source": "fixtures/csr/synth_upn_san_spoof.req",
+            "IsValid": true,
+            "SignatureValid": true,
+            "Sha256Fingerprint": "C014121EB30013638A9166AC75B4446C94387E636FECA5789B2C43AF2657E044",
+            "Subject": "CN=lowpriv-user.corp.example.com, O=Example Corp, C=US",
+            "ParsedSubject": {
+                "CN": "lowpriv-user.corp.example.com",
+                "O": "Example Corp",
+                "C": "US"
+            },
+            "CommonName": "lowpriv-user.corp.example.com",
+            "KeyAlgorithm": "RSA",
+            "KeySizeBits": 2048,
+            "SignatureAlgorithm": "sha256RSA",
+            "SubjectAlternativeNames": [
+                "DNS: lowpriv-user.corp.example.com",
+                "Other(11): administrator@corp.example.com"
+            ],
+            "Extensions": [
+                "Subject Alternative Name (2.5.29.17)"
+            ],
+            "Violations": [],
+            "Warnings": [
+                "RSA key size is 2048 bits. NIST and BSI recommend 3072 bits or higher for long-term assurance."
+            ]
+        }
+    }
+]

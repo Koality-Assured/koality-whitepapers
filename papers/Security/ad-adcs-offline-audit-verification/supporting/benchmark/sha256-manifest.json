@@ -1,0 +1,178 @@
+{
+  "hash_algorithm": "SHA-256",
+  "hash_normalization": "CRLF and CR line endings normalized to LF before hashing",
+  "files": [
+    {
+      "path": "METHOD.md",
+      "sha256": "b30cb49d70749a34400468b4e65fe5b52153e676244a135959a30bd472a90580"
+    },
+    {
+      "path": "harness/AD-Auditors.Verification.Tests.ps1",
+      "sha256": "9a22de38b3b9bf405774bf773dc11873f487fbae729973d8f0ecf7fc6ef0d8f4"
+    },
+    {
+      "path": "harness/generate_csr_fixtures.py",
+      "sha256": "40597eb6ab694ccbd976ebb1c3613b1c7fa93e72429ed023f18956de4ab4f5f5"
+    },
+    {
+      "path": "fixtures/csr/synth_ecc_p256_valid.req",
+      "sha256": "3c09d90679b4c9c99b6162184eb2bcc8eec3029a8870c6ab98245102c51f4417"
+    },
+    {
+      "path": "fixtures/csr/synth_ecc_p384_valid.req",
+      "sha256": "2bfc06c4de9c939d93ce4214058bc6c827b1921d21fcd8e8268ec254b3142eaa"
+    },
+    {
+      "path": "fixtures/csr/synth_multi_san_wildcard.req",
+      "sha256": "0a9fb028c36494bb558dfc55719e75172dfe0b28e726fecd270bda51cca658a4"
+    },
+    {
+      "path": "fixtures/csr/synth_rsa2048_sha1.req",
+      "sha256": "7908e056673168d506770046eb1d953825fc974447e858482ac510d32c47a53d"
+    },
+    {
+      "path": "fixtures/csr/synth_rsa2048_valid.req",
+      "sha256": "dbe31f78839240a3dfa831e134d4e84ac1e9579e2eac0a6f50d3cf9b904d3463"
+    },
+    {
+      "path": "fixtures/csr/synth_rsa3072_valid.req",
+      "sha256": "1a386c4ae82e8ac003dc0647f63a725e95e53fd17b3323ce3b1681593f878a09"
+    },
+    {
+      "path": "fixtures/csr/synth_tampered_sig_valid_asn1.req",
+      "sha256": "2e5968be8d1ed0d35e3e116951a2938ab1ff6c773c506251fa6d724b720b4b77"
+    },
+    {
+      "path": "fixtures/csr/synth_upn_san_spoof.req",
+      "sha256": "330e84d274ee5bae52bd10385c759582d0809773453a10feda2d5c517c20eda8"
+    },
+    {
+      "path": "fixtures/snapshots/corp-ad-gpo-compliant.json",
+      "sha256": "d2d0f07e85b42de94e8a6ab9b79e990d83795a7c34b9ae69afce8998170cea03"
+    },
+    {
+      "path": "fixtures/snapshots/corp-ad-gpo-failing.json",
+      "sha256": "eeb7b1321a19914b212df34e6c1c52ddd12a5dee036d66898e5af1401921db4a"
+    },
+    {
+      "path": "fixtures/snapshots/corp-ad-gpo-invalid-secret.json",
+      "sha256": "96e7414d75ed0aa54a0b2a2f52c2f2bdeb7381cf23f3a14c8336f2c69c6c18c1"
+    },
+    {
+      "path": "fixtures/snapshots/corp-ad-gpo-partial.json",
+      "sha256": "3e4cc875da0e582d85c85dc758ba5379df123836ee49ed68ffad5cd82ab20537"
+    },
+    {
+      "path": "fixtures/snapshots/corp-ad-gpo-password-policy.json",
+      "sha256": "20062091a41ba491ca96c4038e8dfb3d10663e9321a40bf51832ed04d46bb73b"
+    },
+    {
+      "path": "logs/part-a-csr-allowlist-rejected.json",
+      "sha256": "6d0bcac16e511ae42141953678bd86b5c922dd000258efeac49a1b6d4e46c494"
+    },
+    {
+      "path": "logs/part-a-csr-results-patched.json",
+      "sha256": "cac0ee2b932bef086feea8ac07d2fda12de4ee2f445bdb7b0ab991d93e530588"
+    },
+    {
+      "path": "logs/part-a-csr-results.json",
+      "sha256": "455e09e6043a9f107778d771132dd6bff4f6840f79e949a3e9b857650868f9f9"
+    },
+    {
+      "path": "logs/part-a-existing-pester.txt",
+      "sha256": "05eba4ea82411acff5991ea42337df3d0ad0fa108bbebffd7e5af5c3626f6c82"
+    },
+    {
+      "path": "logs/part-a-pr1-adversarial.txt",
+      "sha256": "6a3b46f02346558a7c57e335e6c9ae267c9e89ff65030d22f2e15475bf650f25"
+    },
+    {
+      "path": "logs/part-a-pr1-pester.txt",
+      "sha256": "d5ddaed0abc53c138d4cac2deb48355a72a535a76a8fd2608e7263e351a19b00"
+    },
+    {
+      "path": "logs/part-a-pr1-python.txt",
+      "sha256": "1e80610ab84fd6f0a97d6c1ee357d91b81d11b7e62b73f383452ae56e1eab5ea"
+    },
+    {
+      "path": "logs/part-b-patched-pester.txt",
+      "sha256": "87a0b2039101cb2facae2a1520d7465a0642c24a640cbb06028ed9abfffa618e"
+    },
+    {
+      "path": "logs/part-b-patched-pester.xml",
+      "sha256": "299a8c05ca146054f7d917cce25f3e3aafc191f7264cfd965f3f5069bb92a74c"
+    },
+    {
+      "path": "logs/part-b-patched-telemetry.json",
+      "sha256": "fad8367e10490900da93e9dca265128bb8bca32e82e7a97e30a6bab989fdd6e1"
+    },
+    {
+      "path": "logs/part-b-pester.txt",
+      "sha256": "2bcd80d33d07cf67b17698269e52ae065ee82d819afe3fd51307537ff8ee941c"
+    },
+    {
+      "path": "logs/part-b-pester.xml",
+      "sha256": "921dd10422d1f3cd31b509b6eebfcabf2d8babbf43533e9ec0353e54d6937e0b"
+    },
+    {
+      "path": "logs/part-b-pr4-adversarial.txt",
+      "sha256": "794d6b74d578fb8361cd570d854e861a83e7c85ef08d1a39aa43ae3ace93f4a4"
+    },
+    {
+      "path": "logs/part-b-pr4-pester.txt",
+      "sha256": "be4c714e48e6cb2f5728cbc407fc58719756214a9357d3cded50d605abf0875f"
+    },
+    {
+      "path": "logs/part-b-telemetry.json",
+      "sha256": "5cd445015f8f5b1b801649f221e06e160da7fec44a287e8a604a64d281f338ee"
+    },
+    {
+      "path": "logs/part-c-corp-ad-gpo-compliant.stderr.json",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "logs/part-c-corp-ad-gpo-compliant.stdout.json",
+      "sha256": "60d01003bcbb0f3ae94c799a20dfeff1ea0f2b9b9d62d89062b59007fce79255"
+    },
+    {
+      "path": "logs/part-c-corp-ad-gpo-failing.stderr.json",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "logs/part-c-corp-ad-gpo-failing.stdout.json",
+      "sha256": "a2e985f16d8a173d272e1ff89cf157b15124d0bfd5ec68270abedf3a8f1f1a9f"
+    },
+    {
+      "path": "logs/part-c-corp-ad-gpo-invalid-secret.stderr.json",
+      "sha256": "b5a62ce9963335b107789ba6adcda6a89257f14cb969ee5e442a8f2c05fbf1b6"
+    },
+    {
+      "path": "logs/part-c-corp-ad-gpo-invalid-secret.stdout.json",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "logs/part-c-corp-ad-gpo-partial.stderr.json",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "logs/part-c-corp-ad-gpo-partial.stdout.json",
+      "sha256": "692ad00cffba529b3ff9fe466f399e17eb44f3c6072efe25797811f5df176789"
+    },
+    {
+      "path": "logs/part-c-corp-ad-gpo-password-policy.stderr.json",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "logs/part-c-corp-ad-gpo-password-policy.stdout.json",
+      "sha256": "0703c76e32f13201aa7c8dbee5aadfb1ef9bc3fd365dd860fd82feedfe8c4ecd"
+    },
+    {
+      "path": "logs/part-c-patched-summary.json",
+      "sha256": "6db0389149d6f503d4a0d97bfa6bbdc701c819004daa1dd421c0e8efee2978c0"
+    },
+    {
+      "path": "logs/part-c-summary.json",
+      "sha256": "28e9c7dc1e3177440971f10fd0d5bffcba2ad534583a8933927f6d1fb6feb8bb"
+    }
+  ]
+}

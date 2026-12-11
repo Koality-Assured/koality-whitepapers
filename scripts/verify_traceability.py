@@ -327,6 +327,101 @@ def check_commit_bound_proof_gates_metrics() -> list[str]:
     return errors
 
 
+def check_ad_adcs_offline_audit_verification_metrics() -> list[str]:
+    """Verify Security AD/ADCS offline verification metrics against benchmark logs."""
+    errors: list[str] = []
+    base_dir = REPO_ROOT / "papers/Security/ad-adcs-offline-audit-verification"
+    logs_dir = base_dir / "supporting/benchmark/logs"
+    paper_path = base_dir / "PAPER.md"
+
+    required_files = [
+        paper_path,
+        logs_dir / "part-a-csr-results.json",
+        logs_dir / "part-a-csr-results-patched.json",
+        logs_dir / "part-b-telemetry.json",
+        logs_dir / "part-b-patched-telemetry.json",
+        logs_dir / "part-c-summary.json",
+        logs_dir / "part-c-patched-summary.json",
+    ]
+    for req in required_files:
+        if not req.is_file():
+            return [f"Missing required AD/ADCS artifact: {req}"]
+
+    try:
+        part_a_base = json.loads((logs_dir / "part-a-csr-results.json").read_text(encoding="utf-8"))
+        part_a_patch = json.loads((logs_dir / "part-a-csr-results-patched.json").read_text(encoding="utf-8"))
+        part_b_base = json.loads((logs_dir / "part-b-telemetry.json").read_text(encoding="utf-8"))
+        part_b_patch = json.loads((logs_dir / "part-b-patched-telemetry.json").read_text(encoding="utf-8"))
+        part_c_base = json.loads((logs_dir / "part-c-summary.json").read_text(encoding="utf-8"))
+        part_c_patch = json.loads((logs_dir / "part-c-patched-summary.json").read_text(encoding="utf-8"))
+    except Exception as exc:
+        return [f"Could not parse AD/ADCS log JSON: {exc}"]
+
+    if len(part_a_base) != 15 or len(part_a_patch) != 15:
+        errors.append(f"Expected 15 CSR fixtures in Part A logs, got {len(part_a_base)} / {len(part_a_patch)}")
+
+    base_upn = next((x for x in part_a_base if x.get("Fixture") == "synth_upn_san_spoof.req"), None)
+    patch_upn = next((x for x in part_a_patch if x.get("Fixture") == "synth_upn_san_spoof.req"), None)
+    if not base_upn or not base_upn["StrictPolicy"]["IsValid"]:
+        errors.append("Expected baseline synth_upn_san_spoof.req StrictPolicy.IsValid == True")
+    if not patch_upn or patch_upn["StrictPolicy"]["IsValid"] is not False or patch_upn["DisallowUpnSanPolicy"]["IsValid"] is not False:
+        errors.append("Expected patched synth_upn_san_spoof.req StrictPolicy/DisallowUpnSanPolicy IsValid == False")
+
+    base_map = {item["ScenarioId"]: item["FindingCount"] for item in part_b_base}
+    patch_map = {item["ScenarioId"]: item["FindingCount"] for item in part_b_patch}
+    expected_base = {
+        "B1a-ADCS-RealAclFidelity": 0,
+        "B1b-ADCS-SingleTemplateStrictMode": 0,
+        "B2-B10-ADCS-Published": 6,
+        "B11a-B14-Delegation-DomainSweep": 2,
+        "B15a-AdminSDHolder-RealAclFidelity": 0,
+        "B17-B20-DCSync": 5,
+    }
+    expected_patch = {
+        "B1a-ADCS-RealAclFidelity": 1,
+        "B1b-ADCS-SingleTemplateStrictMode": 1,
+        "B2-B10-ADCS-Published": 10,
+        "B11a-B14-Delegation-DomainSweep": 4,
+        "B15a-AdminSDHolder-RealAclFidelity": 1,
+        "B17-B20-DCSync": 4,
+    }
+    for sid, val in expected_base.items():
+        if base_map.get(sid) != val:
+            errors.append(f"Part B baseline {sid}: expected {val}, got {base_map.get(sid)}")
+    for sid, val in expected_patch.items():
+        if patch_map.get(sid) != val:
+            errors.append(f"Part B patched {sid}: expected {val}, got {patch_map.get(sid)}")
+
+    if len(part_c_base) != 4 or part_c_base[0].get("Passed") != 12 or part_c_base[1].get("Failed") != 8:
+        errors.append("Unexpected Part C baseline summary counts")
+    if part_c_patch.get("unittest", {}).get("exit_code") != 0:
+        errors.append("Expected Part C patched unittest exit_code == 0")
+
+    paper_text = paper_path.read_text(encoding="utf-8")
+    for cited in [
+        "11/11",
+        "15",
+        "10/10",
+        "PKI-ESC-001",
+        "PKI-ESC-009",
+        "AD-DELEG-001",
+        "AD-SDPROP-001",
+        "0x00000001",
+        "0x00010000",
+        "0x00080000",
+        "0e10c968-78fb-11d2-90d4-00c04f79dc55",
+        "a05b8cc2-17bc-4802-a710-e7c15ab866a2",
+        "1131f6aa",
+        "89e95b76",
+        "be99efc1",
+        "52d51f83",
+    ]:
+        if cited not in paper_text:
+            errors.append(f"ad-adcs-offline-audit-verification PAPER.md missing expected metric/token: {cited}")
+
+    return errors
+
+
 def main() -> int:
     total_errors: list[str] = []
 
@@ -364,6 +459,13 @@ def main() -> int:
         total_errors.extend(errs5)
     else:
         print("  OK: commit-bound-proof-gates metrics fully verified.")
+
+    print("Checking ad-adcs-offline-audit-verification metrics traceability...")
+    errs6 = check_ad_adcs_offline_audit_verification_metrics()
+    if errs6:
+        total_errors.extend(errs6)
+    else:
+        print("  OK: ad-adcs-offline-audit-verification metrics fully verified.")
 
     if total_errors:
         print(f"\nTraceability verification failed with {len(total_errors)} errors:", file=sys.stderr)

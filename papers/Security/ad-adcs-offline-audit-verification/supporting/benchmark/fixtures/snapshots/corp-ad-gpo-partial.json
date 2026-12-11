@@ -1,0 +1,15 @@
+{
+  "metadata": {
+    "domain": "corp.example.com",
+    "collected_at_utc": "2026-12-09T15:30:00Z",
+    "collector": "synthetic-verification-fixture"
+  },
+  "domain": {
+    "recycle_bin_enabled": true,
+    "protected_users_group_present": true
+  },
+  "group_policy": {
+    "ldap_signing": "required",
+    "smb_signing": "required"
+  }
+}

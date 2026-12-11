@@ -1,0 +1,86 @@
+
+
+
+
+
+Describing Koality Assured PowerShell Scripts Validation Suite
+   Context PowerShell Abstract Syntax Tree Validation
+    [+] Parses 'Get-LocalAdminMembers.ps1' cleanly without AST syntax errors 411ms
+    [+] Parses 'Get-StaleADAccounts.ps1' cleanly without AST syntax errors 60ms
+    [+] Parses 'Manage-ADComputer.ps1' cleanly without AST syntax errors 7ms
+    [+] Parses 'Test-ADAdminSDHolderDrift.ps1' cleanly without AST syntax errors 7ms
+    [+] Parses 'Test-ADGroupPolicyHygiene.ps1' cleanly without AST syntax errors 7ms
+    [+] Parses 'Test-ADIDNSZoneSecurity.ps1' cleanly without AST syntax errors 7ms
+    [+] Parses 'Test-ADKerberosDelegation.ps1' cleanly without AST syntax errors 8ms
+    [+] Parses 'Test-ADLapsHygiene.ps1' cleanly without AST syntax errors 9ms
+    [+] Parses 'Test-ADRoastingExposure.ps1' cleanly without AST syntax errors 8ms
+    [+] Parses 'Test-DCSyncReplicationRights.ps1' cleanly without AST syntax errors 36ms
+    [+] Parses 'Test-AdfsCertificateSecurity.ps1' cleanly without AST syntax errors 6ms
+    [+] Parses 'Test-AdfsExtranetLockoutPosture.ps1' cleanly without AST syntax errors 5ms
+    [+] Parses 'Test-AdfsRelyingPartyTrustPosture.ps1' cleanly without AST syntax errors 6ms
+    [+] Parses 'Test-ADCSAuthorityPosture.ps1' cleanly without AST syntax errors 11ms
+    [+] Parses 'Test-ADCSCertificateTemplates.ps1' cleanly without AST syntax errors 6ms
+    [+] Parses 'Get-ExpiringCertificates.ps1' cleanly without AST syntax errors 5ms
+    [+] Parses 'Set-WindowsTlsHardening.ps1' cleanly without AST syntax errors 6ms
+    [+] Parses 'Test-GraphQLIntrospection.ps1' cleanly without AST syntax errors 11ms
+    [+] Parses 'Compare-WindowsHotfixes.ps1' cleanly without AST syntax errors 6ms
+    [+] Parses 'Convert-YamlToPSCustomObject.ps1' cleanly without AST syntax errors 12ms
+   Context Script Architecture and Metadata Standards
+    [+] Verifies 'Manage-ADComputer.ps1' exists and contains [CmdletBinding()] 48ms
+    [+] Verifies 'Manage-ADComputer.ps1' contains complete comment-based help tags 12ms
+    [+] Verifies 'Test-DCSyncReplicationRights.ps1' exists and contains [CmdletBinding()] 7ms
+    [+] Verifies 'Test-DCSyncReplicationRights.ps1' contains complete comment-based help tags 7ms
+    [+] Verifies 'Get-LocalAdminMembers.ps1' exists and contains [CmdletBinding()] 7ms
+    [+] Verifies 'Get-LocalAdminMembers.ps1' contains complete comment-based help tags 7ms
+    [+] Verifies 'Get-StaleADAccounts.ps1' exists and contains [CmdletBinding()] 7ms
+    [+] Verifies 'Get-StaleADAccounts.ps1' contains complete comment-based help tags 7ms
+    [+] Verifies 'Test-ADKerberosDelegation.ps1' exists and contains [CmdletBinding()] 6ms
+    [+] Verifies 'Test-ADKerberosDelegation.ps1' contains complete comment-based help tags 8ms
+    [+] Verifies 'Test-ADRoastingExposure.ps1' exists and contains [CmdletBinding()] 8ms
+    [+] Verifies 'Test-ADRoastingExposure.ps1' contains complete comment-based help tags 9ms
+    [+] Verifies 'Test-ADAdminSDHolderDrift.ps1' exists and contains [CmdletBinding()] 8ms
+    [+] Verifies 'Test-ADAdminSDHolderDrift.ps1' contains complete comment-based help tags 18ms
+    [+] Verifies 'Test-ADLapsHygiene.ps1' exists and contains [CmdletBinding()] 36ms
+    [+] Verifies 'Test-ADLapsHygiene.ps1' contains complete comment-based help tags 13ms
+    [+] Verifies 'Test-ADGroupPolicyHygiene.ps1' exists and contains [CmdletBinding()] 12ms
+    [+] Verifies 'Test-ADGroupPolicyHygiene.ps1' contains complete comment-based help tags 13ms
+    [+] Verifies 'Test-ADIDNSZoneSecurity.ps1' exists and contains [CmdletBinding()] 11ms
+    [+] Verifies 'Test-ADIDNSZoneSecurity.ps1' contains complete comment-based help tags 6ms
+    [+] Verifies 'Test-ADCSCertificateTemplates.ps1' exists and contains [CmdletBinding()] 6ms
+    [+] Verifies 'Test-ADCSCertificateTemplates.ps1' contains complete comment-based help tags 7ms
+    [+] Verifies 'Test-ADCSAuthorityPosture.ps1' exists and contains [CmdletBinding()] 6ms
+    [+] Verifies 'Test-ADCSAuthorityPosture.ps1' contains complete comment-based help tags 7ms
+    [+] Verifies 'Test-AdfsCertificateSecurity.ps1' exists and contains [CmdletBinding()] 5ms
+    [+] Verifies 'Test-AdfsCertificateSecurity.ps1' contains complete comment-based help tags 6ms
+    [+] Verifies 'Test-AdfsRelyingPartyTrustPosture.ps1' exists and contains [CmdletBinding()] 6ms
+    [+] Verifies 'Test-AdfsRelyingPartyTrustPosture.ps1' contains complete comment-based help tags 6ms
+    [+] Verifies 'Test-AdfsExtranetLockoutPosture.ps1' exists and contains [CmdletBinding()] 7ms
+    [+] Verifies 'Test-AdfsExtranetLockoutPosture.ps1' contains complete comment-based help tags 7ms
+    [+] Verifies 'Get-ExpiringCertificates.ps1' exists and contains [CmdletBinding()] 9ms
+    [+] Verifies 'Get-ExpiringCertificates.ps1' contains complete comment-based help tags 6ms
+    [+] Verifies 'Set-WindowsTlsHardening.ps1' exists and contains [CmdletBinding()] 10ms
+    [+] Verifies 'Set-WindowsTlsHardening.ps1' contains complete comment-based help tags 6ms
+    [+] Verifies 'Test-GraphQLIntrospection.ps1' exists and contains [CmdletBinding()] 12ms
+    [+] Verifies 'Test-GraphQLIntrospection.ps1' contains complete comment-based help tags 7ms
+    [+] Verifies 'Convert-YamlToPSCustomObject.ps1' exists and contains [CmdletBinding()] 6ms
+    [+] Verifies 'Convert-YamlToPSCustomObject.ps1' contains complete comment-based help tags 6ms
+    [+] Verifies 'Compare-WindowsHotfixes.ps1' exists and contains [CmdletBinding()] 6ms
+    [+] Verifies 'Compare-WindowsHotfixes.ps1' contains complete comment-based help tags 6ms
+   Context Utility and Security Execution
+    [+] Converts structured YAML string to native PSCustomObject 111ms
+SCHANNEL Baseline Audit Complete: 1 / 39 settings compliant.
+    [+] Runs Set-WindowsTlsHardening in -AuditOnly mode 604ms
+    [+] Queries local machine hotfixes via Compare-WindowsHotfixes 1.05s
+   Context AD and ADCS Auditor Regression Tests
+    [+] Detects ESC1, ESC4, Account Operators (S-1-5-32-548), and scalar CA/template counts with real ActiveDirectorySecurity 830ms
+    [+] Flags ESC9 when CT_FLAG_NO_SECURITY_EXTENSION (0x00080000) is set on an authentication template 75ms
+    [+] Evaluates msPKI-Certificate-Application-Policy and avoids the @($null) empty-EKU trap 89ms
+    [+] Supports backwards-compatible mock .SecurityIdentifier ACEs and unresolvable NTAccount ACEs safely under StrictMode 95ms
+    [+] Detects anomalous AdminSDHolder ACEs on real ActiveDirectorySecurity objects without StrictMode failures 212ms
+    [+] Queries both users and computers during Test-ADKerberosDelegation domain-wide sweeps 174ms
+    [+] Filters out explicit Deny ACEs in Test-DCSyncReplicationRights while reporting Allow replication ACEs 109ms
+    [+] Does not falsely flag ESC1 on CT_FLAG_ENROLLEE_SUPPLIES_SUBJECT_ALT_NAME (0x00010000) alone while flagging 0x00000001 75ms
+    [+] Classifies DCSync replication GUIDs 1131f6aa (Get-Changes -> High) and 89e95b76 (Filtered-Set -> Medium) accurately 75ms
+Tests completed in 4.55s
+Passed: 72 Failed: 0 Skipped: 0 Pending: 0 Inconclusive: 0
+EXIT_CODE=0

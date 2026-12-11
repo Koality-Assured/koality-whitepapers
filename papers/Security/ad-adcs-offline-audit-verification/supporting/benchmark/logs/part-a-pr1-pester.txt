@@ -1,0 +1,98 @@
+
+
+
+
+
+Describing DSC Configurations Test Suite
+   Context CSRootBuild.ps1
+    [+] File exists at CSRootBuild.ps1 408ms
+    [+] Parses cleanly with zero PowerShell syntax errors 295ms
+    [+] Defines an advanced Param block 74ms
+   Context CSHighIssuingBuild.ps1
+    [+] File exists at CSHighIssuingBuild.ps1 42ms
+    [+] Parses cleanly with zero PowerShell syntax errors 62ms
+    [+] Defines an advanced Param block 69ms
+   Context CSMedIssuingBuild.ps1
+    [+] File exists at CSMedIssuingBuild.ps1 12ms
+    [+] Parses cleanly with zero PowerShell syntax errors 77ms
+    [+] Defines an advanced Param block 63ms
+   Context CSWebDistBuild.ps1
+    [+] File exists at CSWebDistBuild.ps1 121ms
+    [+] Parses cleanly with zero PowerShell syntax errors 79ms
+    [+] Defines an advanced Param block 62ms
+   Context CSNDESBuild.ps1
+    [+] File exists at CSNDESBuild.ps1 18ms
+    [+] Parses cleanly with zero PowerShell syntax errors 55ms
+    [+] Defines an advanced Param block 55ms
+   Context CSRootBuild.ps1 Hardening Assertions
+    [+] Enforces 20-year default validity 30ms
+    [+] Enforces 1-year default CRL period 8ms
+    [+] Contains Empty=True for CDP and AIA in CAPolicy.inf 7ms
+    [+] Suppresses default templates (LoadDefaultTemplates = 0) 9ms
+    [+] Sets CRLFlags = 10 for offline root health checks 14ms
+   Context CSHighIssuingBuild.ps1 Hardening Assertions
+    [+] Contains EnterpriseSubordinateCA type 14ms
+    [+] Outputs subordinate certificate request file 8ms
+    [+] Configures EventFilter = 511 for full SMTP auditing 6ms
+   Context CSWebDistBuild.ps1 IIS Hardening Assertions
+    [+] Enables allowDoubleEscaping for Delta CRLs with plus characters 19ms
+    [+] Registers application/pkix-crl and application/x-x509-ca-cert MIME types 11ms
+Describing PKI Infrastructure and Active Directory Suite
+   Context Active Directory Delegation Script
+    [+] Initialize-PkiAdDelegation.ps1 exists 48ms
+    [+] Parses cleanly without syntax errors 19ms
+    [+] Supports ShouldProcess (-WhatIf / -Confirm) 12ms
+    [+] Defines PKI-Admins, PKI-Auditors, and PKI-Cert-Managers parameters 7ms
+   Context Documentation Integrity
+    [+] Trust-Distribution-Guide.md exists 14ms
+    [+] Contains guidance for Debian/Ubuntu, RHEL/Rocky, macOS, and Windows 7ms
+Describing PKI Validation Module Tests
+   Context Test-CsrRequest.ps1
+    [+] Script file exists 28ms
+    [+] Validates a compliant 2048-bit RSA CSR with SANs 281ms
+    [+] Validates a compliant 4096-bit RSA CSR 31ms
+    [+] Validates a compliant ECC P-384 CSR 29ms
+WARNING: CSR Validation Violation 
+[<ext-repo-pr1>\tests\fixtures\weak_rsa1024.req]: Insufficient RSA Key Length:
+ Detected 1024 bits, required minimum is 2048 bits.
+    [+] Rejects a weak 1024-bit RSA key 40ms
+WARNING: CSR Validation Violation [<ext-repo-pr1>\tests\fixtures\no_san.req]: 
+Missing Subject Alternative Name (SAN): RFC 5280 / CA/Browser Forum rules require SAN extension for TLS endpoints.
+    [+] Rejects a CSR missing required Subject Alternative Names 26ms
+WARNING: CSR Validation Violation 
+[<ext-repo-pr1>\tests\fixtures\wildcard_san.req]: Disallowed Wildcard SAN: 
+'DNS: *.corp.example.com' violates strict hostname naming policy.
+    [+] Rejects a wildcard SAN when wildcard policy is enforced 25ms
+WARNING: CSR Validation Violation 
+[<ext-repo-pr1>\tests\fixtures\corrupted_signature.req]: CSR format error: 
+Unable to decode PKCS#10 Certificate Request stream.
+    [+] Rejects a corrupted signature CSR 90ms
+WARNING: CSR Validation Violation 
+[<ext-repo-pr1>\tests\fixtures\tampered_sig_valid_asn1.req]: Cryptographic 
+signature check failed: The CSR signature is invalid, corrupted, or does not match public key.
+    [+] Rejects a valid-ASN.1 PKCS#10 CSR with a tampered signature 34ms
+WARNING: CSR Validation Violation 
+[<ext-repo-pr1>\tests\fixtures\valid_rsa2048.req]: Disallowed Signature 
+Algorithm: 'sha256RSA' is not in the permitted AllowedSignatureAlgorithms list.
+WARNING: CSR Validation Violation 
+[<ext-repo-pr1>\tests\fixtures\valid_ecc384.req]: Disallowed Signature 
+Algorithm: 'sha384ECDSA' is not in the permitted AllowedSignatureAlgorithms list.
+    [+] Rejects a CSR whose signature algorithm is omitted from AllowedSignatureAlgorithms 67ms
+    [+] Flags UPN otherName SAN (1.3.6.1.4.1.311.20.2.3) ESC1 spoofing indicator in warnings by default 30ms
+WARNING: CSR Validation Violation 
+[<ext-repo-pr1>\tests\fixtures\upn_san_spoof.req]: Disallowed UPN SAN (ESC1 
+spoofing risk): 'UPN: administrator@corp.example.com' (OID 1.3.6.1.4.1.311.20.2.3) is prohibited and conflicts with 
+Subject CN 'lowpriv-user.corp.example.com'.
+    [+] Rejects a UPN otherName SAN CSR when -DisallowUpnSan is enforced 26ms
+WARNING: CSR Validation Violation 
+[<ext-repo-pr1>\tests\fixtures\upn_san_spoof.req]: Disallowed UPN SAN (ESC1 
+spoofing risk): 'UPN: administrator@corp.example.com' (OID 1.3.6.1.4.1.311.20.2.3) is prohibited and conflicts with 
+Subject CN 'lowpriv-user.corp.example.com'.
+    [+] Rejects a UPN otherName SAN CSR when -Strict is enforced 32ms
+    [+] Supports JSON output flag 75ms
+   Context Test-TlsCipherSupport.ps1
+    [+] Script file exists 27ms
+    [+] Validates parameter block schema 15ms
+Tests completed in 2.6s
+Passed: 47 Failed: 0 Skipped: 0 Pending: 0 Inconclusive: 0
+EXIT_CODE=0
